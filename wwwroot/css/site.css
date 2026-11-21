@@ -141,16 +141,11 @@ p.myDear { margin-top: 10px; }
 
 div.content-item { margin: 25px; }
 
-#osu:link { color: oklch(77.432% 0.14976 345.159); }
-#osu:visited { color: oklch(77.432% 0.14976 345.159); }
-#osu:active { color: oklch(71.432% 0.14976 345.159); }
-#osu:hover { color: oklch(71.432% 0.14976 345.159); }
-
 .mainImg {
     margin-top: 10px;
     max-width: 100%;
     max-height: 100%;
-    width: 800px;
+    width: 1000px;
 }
 
 div.cards-section {

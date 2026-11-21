@@ -77,9 +77,6 @@
             Данный сайт пока находится только на стадии разработки, здесь почти ничего нет и выглядит сыро, но он будет готов уже в течение 2-3 месяцев!
             Я буду рад увидеть тебя здесь снова! Увидимся позже)</value>
   </data>
-  <data name="IndexPageMyOsuProfile" xml:space="preserve">
-    <value>Мой osu! профиль</value>
-  </data>
 
   <!-- Videos Page -->
   <data name="VideosPageTitle" xml:space="preserve">
