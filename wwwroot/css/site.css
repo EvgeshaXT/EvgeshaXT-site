@@ -43,7 +43,7 @@ ul.nav {
 header a {
     border-radius: 14px;
     margin: 5px;
-    padding: 5px 10px 5px 10px;
+    padding: 5px 10px;
     transition: all 250ms;
 }
 header a:hover { background-color: oklch(34.794% 0.00588 271.183); }
@@ -60,20 +60,27 @@ header div.header-right {
     margin-right: 10px;
 }
 
+header div.header-right select,
 header div.header-right a {
-    border: oklch(34.794% 0.00588 271.183) solid 1px;
-    border-radius: 20px;
-}
-header div.header-right a:hover { background-color: oklch(39.794% 0.00588 271.183); }
-
-header div.header-right select {
     background-color: oklch(24.794% 0.00588 271.183);
-    color: #ffffff;
-    margin: 5px 15px;
-    padding: 5px;
+    border: 1px solid oklch(45% 0.01 271.183);
     border-radius: 4px;
+    color: #ffffff;
     font-size: 20px;
-    height: auto;
+    margin: 5px 10px;
+    padding: 5px 10px;
+    height: 40px;
+}
+
+header .header-right select {
+    color-scheme: dark;
+    cursor: pointer;
+    transition: all 250ms;
+}
+
+header .header-right a:hover,
+header .header-right select:hover {
+    background-color: oklch(29.794% 0.00588 271.183);
 }
 
 ::selection { background-color: oklch(14.794% 0.00588 271.183); }
@@ -190,7 +197,10 @@ div.directory-card img {  max-width: 512px; }
 
 video { max-width: 512px; }
 
-@media (max-device-width: 480px) {
+@media (max-device-width: 540px) {
+    header { overflow-x: auto; }
+    header a { white-space: nowrap; }
+    
     h1 { font-size: 32px; }
     h2 { font-size: 24px; }
     h3 { font-size: 20px; }

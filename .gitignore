@@ -1,9 +1,9 @@
+.vscode/
 auto/
 bin/
 obj/
 test.cshtml
 test.cshtml.cs
-Properties/
 js/
 lib/
 wwwroot/Videos/
