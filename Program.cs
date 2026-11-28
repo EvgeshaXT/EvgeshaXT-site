@@ -1,11 +1,22 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Localization;
+using EvgeshaXT.Models;
+using Microsoft.EntityFrameworkCore;
 
 WebApplicationBuilder? builder = WebApplication.CreateBuilder(args);
+string? connection = builder.Configuration.GetConnectionString("DefaultConnection");
+
+builder.Services.AddDbContext<ApplicationContext>(options => options.UseSqlite(connection));
 builder.Services.AddRazorPages().AddViewLocalization();
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
 WebApplication? app = builder.Build();
+
+using (IServiceScope scope = app.Services.CreateScope())
+{
+    ApplicationContext db = scope.ServiceProvider.GetRequiredService<ApplicationContext>();
+    db.Database.EnsureCreated();
+}
 
 app.UseStaticFiles();
 

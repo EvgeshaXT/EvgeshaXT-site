@@ -114,7 +114,7 @@
 
   <!-- Videos/Euro Truck Simulator 2 Page -->
   <data name="VideosETS2PageTitle" xml:space="preserve">
-    <value>Euro Truck Simulator 2 videos - EvgeshaXT's Den</value>
+    <value>Euro Truck Simulator 2 - EvgeshaXT's Den</value>
   </data>
   <data name="VideosETS2PageDescription" xml:space="preserve">
     <value>Euro Truck Simulator 2 instant replays from EvgeshaXT</value>
@@ -124,6 +124,20 @@
   </data>
   <data name="VideosETS2PageH1" xml:space="preserve">
     <value>Euro Truck Simulator 2 instant replays</value>
+  </data>
+
+  <!-- Videos/Minecraft Page -->
+  <data name="VideosMinecraftPageTitle" xml:space="preserve">
+    <value>Minecraft - EvgeshaXT's Den</value>
+  </data>
+  <data name="VideosMinecraftPageDescription" xml:space="preserve">
+    <value>Minecraft videos and instant replays from EvgeshaXT</value>
+  </data>
+  <data name="VideosMinecraftPageKeywords" xml:space="preserve">
+    <value>EvgeshaXT, Minecraft, Videos, Instant Replays</value>
+  </data>
+  <data name="VideosMinecraftPageH1" xml:space="preserve">
+    <value>Minecraft videos and instant replays</value>
   </data>
 
   <!-- Videos/Music Page -->

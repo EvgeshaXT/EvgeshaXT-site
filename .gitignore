@@ -2,6 +2,10 @@
 auto/
 bin/
 obj/
+create.cshtml
+create.cshtml.cs
+edit.cshtml
+edit.cshtml.cs
 test.cshtml
 test.cshtml.cs
 js/
@@ -9,3 +13,6 @@ lib/
 wwwroot/Videos/
 appsettings.Development.json
 log.txt
+server.db
+server.db-shm
+server.db-wal

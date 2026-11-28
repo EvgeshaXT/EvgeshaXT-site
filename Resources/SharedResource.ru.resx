@@ -126,6 +126,20 @@
     <value>Мгновенные повторы Euro Truck Simulator 2</value>
   </data>
 
+  <!-- Videos/Minecraft Page -->
+  <data name="VideosMinecraftPageTitle" xml:space="preserve">
+    <value>Майнкрафт - EvgeshaXT's Den</value>
+  </data>
+  <data name="VideosMinecraftPageDescription" xml:space="preserve">
+    <value>Майнкрафт видео и мгновенные повторы от EvgeshaXT</value>
+  </data>
+  <data name="VideosMinecraftPageKeywords" xml:space="preserve">
+    <value>EvgeshaXT, Майнкрафт, Видео, Мгновенные повторы</value>
+  </data>
+  <data name="VideosMinecraftPageH1" xml:space="preserve">
+    <value>Майнкрафт видео и мгновенные повторы</value>
+  </data>
+
   <!-- Videos/Music Page -->
   <data name="VideosMusicPageTitle" xml:space="preserve">
     <value>Музыка - Логово EvgeshaXT</value>

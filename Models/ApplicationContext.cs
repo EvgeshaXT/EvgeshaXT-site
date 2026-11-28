@@ -2,11 +2,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace EvgeshaXT.Models;
 
-public class ApplicationContext : DbContext
+public class ApplicationContext(DbContextOptions<ApplicationContext> options) : DbContext(options)
 {
     public DbSet<User> Users { get; set; } = null!;
-    public ApplicationContext(DbContextOptions<ApplicationContext> options) : base(options)
-    {
-        Database.EnsureCreated();
-    }
 }
