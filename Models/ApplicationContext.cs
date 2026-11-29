@@ -5,10 +5,11 @@ namespace EvgeshaXT.Models;
 public class ApplicationContext : DbContext
 {
     public DbSet<User> Users { get; set; } = null!;
-    public ApplicationContext() => Database.EnsureCreated();
+    public ApplicationContext() { }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         optionsBuilder.UseSqlite("Data Source=server.db");
+        optionsBuilder.LogTo(Console.WriteLine, LogLevel.Information);
     }
 }

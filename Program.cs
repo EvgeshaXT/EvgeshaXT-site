@@ -10,13 +10,6 @@ builder.Services.AddLocalization(options => options.ResourcesPath = "Resources")
 
 WebApplication? app = builder.Build();
 
-using (ApplicationContext db = new())
-{
-    User evgeshaxt = new() { Name = "EvgeshaXT", Password = "EvgeshaPassword" };
-    db.Users.Add(evgeshaxt);
-    db.SaveChanges();
-}
-
 app.UseStaticFiles();
 
 var supportedCultures = new[]
