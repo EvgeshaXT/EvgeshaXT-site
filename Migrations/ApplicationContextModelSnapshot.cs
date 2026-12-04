@@ -22,7 +22,7 @@ namespace EvgeshaXT.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("Name")
+                    b.Property<string>("Nickname")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
@@ -31,6 +31,8 @@ namespace EvgeshaXT.Migrations
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
+
+                    b.HasAlternateKey("Nickname");
 
                     b.ToTable("Users");
                 });
