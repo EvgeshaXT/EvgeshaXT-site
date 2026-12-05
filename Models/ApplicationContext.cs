@@ -12,9 +12,4 @@ public class ApplicationContext : DbContext
         optionsBuilder.UseSqlite("Data Source=server.db");
         optionsBuilder.LogTo(Console.WriteLine, LogLevel.Information);
     }
-
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
-    {
-        modelBuilder.Entity<User>().HasAlternateKey(u => u.Nickname);
-    }
 }
