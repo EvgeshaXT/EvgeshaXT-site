@@ -56,6 +56,35 @@
     <value>Sign in</value>
   </data>
 
+  <!-- Registration Page -->
+  <data name="RegistrationPageTitle" xml:space="preserve">
+    <value>Registration - EvgeshaXT's Den</value>
+  </data>
+  <data name="RegistrationPageDescription" xml:space="preserve">
+    <value>Create an account or sign in on the EvgeshaX site</value>
+  </data>
+  <data name="RegistrationPageKeywords" xml:space="preserve">
+    <value>EvgeshaXT, Login, Registration, Account</value>
+  </data>
+  <data name="RegistrationPageLoginPlaceholder" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="RegistrationPagePasswordPlaceholder" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="RegistrationPageConfirmPasswordPlaceholder" xml:space="preserve">
+    <value>Retype password</value>
+  </data>
+  <data name="RegistrationPageAlreadyHaveAccount" xml:space="preserve">
+    <value>Already have account?</value>
+  </data>
+  <data name="RegistrationPageLogin" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="RegistrationPageSignUp" xml:space="preserve">
+    <value>Sign up</value>
+  </data>
+
   <!-- Index Page -->
   <data name="IndexPageTitle" xml:space="preserve">
     <value>EvgeshaXT's Den</value>
