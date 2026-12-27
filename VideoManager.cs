@@ -4,6 +4,7 @@ public static class VideoManager
     public static List<DirectoryCard> DirectoryCards { get; set; } = [];
     public static void Initialize()
     {
+        Directory.CreateDirectory("wwwroot/Videos");
         VideoCardsInitialize();
         DirectoryCardsInitialize();
     }
