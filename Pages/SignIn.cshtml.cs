@@ -21,7 +21,7 @@ public class SignInModel : PageModel
     }
     public IActionResult OnGet()
     {        
-        if (User.Identity?.IsAuthenticated == true) return RedirectToPage("/index");
+        if (User.Identity?.IsAuthenticated == true) return Redirect("/");
         return Page();
     }
     public async Task<IActionResult> OnPost(string nickname, string password)

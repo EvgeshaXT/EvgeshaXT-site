@@ -19,6 +19,11 @@ public class SignUpModel : PageModel
         context = db;
         _localizer = localizer;
     }
+    public IActionResult OnGet()
+    {        
+        if (User.Identity?.IsAuthenticated == true) return Redirect("/");
+        return Page();
+    }
     public async Task<IActionResult> OnPost(string nickname, string password, string confirmPassword)
     {
         if (string.IsNullOrWhiteSpace(nickname) || string.IsNullOrWhiteSpace(password)) return Page();
