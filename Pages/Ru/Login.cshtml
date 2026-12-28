@@ -3,7 +3,7 @@
 @using Microsoft.Extensions.Localization
 @inject IStringLocalizer<SharedResource> Localizer
 
-@model EvgeshaXT.Pages.LoginModel
+@model EvgeshaXT.Pages.Ru.LoginModel
 @{
     ViewData["Title"] = @Localizer["LoginPageTitle"];
 }
@@ -19,6 +19,7 @@
             <legend>@Localizer["LoginPageSignIn"]</legend>
             <input type="text" name="login" placeholder="@Localizer["LoginPageLoginPlaceholder"]" maxlength="24" required />
             <input type="password" name="password" placeholder="@Localizer["LoginPagePasswordPlaceholder"]" maxlength="128" required />
+            <p class="error-message">@Model.ErrorMessage</p>
             <div class="bottom">
                 <div class="to-registration">
                     <label>@Localizer["LoginPageNoAccountYet"]</label> 

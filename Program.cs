@@ -1,12 +1,14 @@
-using System.Globalization;
-using Microsoft.AspNetCore.Localization;
 using EvgeshaXT.Models;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using System.Globalization;
 
 WebApplicationBuilder? builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<ApplicationContext>();
 builder.Services.AddRazorPages().AddViewLocalization();
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie();
 
 WebApplication? app = builder.Build();
 

@@ -108,6 +108,11 @@ form input, button {
 form input::selection { background-color: oklch(77.15% 0.0367 226.832) }
 form button::selection { background-color: oklch(77.15% 0.0367 226.832) }
 
+p.error-message {
+    color: red;
+    font-size: 22px;
+}
+
 div.bottom {
     display: flex;
     justify-content: space-between;

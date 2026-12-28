@@ -3,7 +3,7 @@
 @using Microsoft.Extensions.Localization
 @inject IStringLocalizer<SharedResource> Localizer
 
-@model EvgeshaXT.Pages.RegistrationModel
+@model EvgeshaXT.Pages.Ru.RegistrationModel
 @{
     ViewData["Title"] = @Localizer["RegistrationPageTitle"];
 }
@@ -20,6 +20,7 @@
             <input type="text" name="login" placeholder="@Localizer["RegistrationPageLoginPlaceholder"]" maxlength="24" required />
             <input type="password" name="password" placeholder="@Localizer["RegistrationPagePasswordPlaceholder"]" maxlength="128" required />
             <input type="password" name="confirmPassword" placeholder="@Localizer["RegistrationPageConfirmPasswordPlaceholder"]" maxlength="128" required />
+            <p class="error-message">@Model.ErrorMessage</p>
             <div class="bottom">
                 <div class="to-registration">
                     <label>@Localizer["RegistrationPageAlreadyHaveAccount"]</label> 
