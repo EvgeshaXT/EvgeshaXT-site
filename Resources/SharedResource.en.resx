@@ -101,6 +101,18 @@
   <data name="IndexPageKeywords" xml:space="preserve">
     <value>EvgeshaXT, Main page</value>
   </data>
+  <data name="IndexPageNight" xml:space="preserve">
+  <value>🌃 Good night..~</value>
+  </data>
+  <data name="IndexPageMorning" xml:space="preserve">
+    <value>🌅 Good morning!</value>
+  </data>
+  <data name="IndexPageDay" xml:space="preserve">
+    <value>🌞 Hi! UwU</value>
+  </data>
+  <data name="IndexPageEvening" xml:space="preserve">
+    <value>🌆 Good evening..~</value>
+  </data>
   <data name="IndexPageMyDearGuest" xml:space="preserve">
     <value>My dear guest..~</value>
   </data>

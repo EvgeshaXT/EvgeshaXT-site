@@ -2,12 +2,11 @@
 @inject IStringLocalizer<SharedResource> Localizer
 
 @{
-    string currentPath = Context.Request.Path.Value ?? "";
-    bool isRuPath = currentPath.StartsWith("/ru", StringComparison.OrdinalIgnoreCase);
+    bool isRu = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ru";
 }
 
 <!DOCTYPE html>
-<html lang="@(isRuPath ? "ru" : "en")">
+<html lang="@(isRu ? "ru" : "en")">
     <head>
         <meta charset="utf-8" />
         <meta name="application name" content="EvgeshaXT's Den" />
@@ -34,8 +33,8 @@
             <div class="header-right">
                 <form method="get">
                     <select name="culture" onchange="this.form.submit()">
-                        <option value="en" @(!isRuPath ? "selected" : "")>English</option>
-                        <option value="ru" @(isRuPath ? "selected" : "")>Русский</option>
+                        <option value="en" @(!isRu ? "selected" : "")>English</option>
+                        <option value="ru" @(isRu ? "selected" : "")>Русский</option>
                     </select>
                 </form>
                 <a href="/signin" translate="yes" title="@Localizer["MenuSignInTitle"]">@Localizer["MenuSignIn"]</a>

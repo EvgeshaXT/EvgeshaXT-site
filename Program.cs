@@ -1,5 +1,4 @@
 using EvgeshaXT.Models;
-using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using System.Globalization;
 
@@ -14,68 +13,13 @@ WebApplication? app = builder.Build();
 
 app.UseStaticFiles();
 
-var supportedCultures = new[]
-{
-    new CultureInfo("en"),
-    new CultureInfo("ru")
-};
-app.UseRequestLocalization(new RequestLocalizationOptions
-{
-    DefaultRequestCulture = new RequestCulture("en"),
-    SupportedCultures = supportedCultures,
-    SupportedUICultures = supportedCultures
-});
-
 app.Use(async (context, next) =>
 {
-    string path = context.Request.Path.Value ?? "";
+    string culture = DetermineCulture(context);
 
-    string culture = "";
-    string selectedCulture = context.Request.Query["culture"].ToString();
-
-    if (selectedCulture == "")
-    {
-        string cookieCulture = context.Request.Cookies["culture"] ?? "";
-
-        if (cookieCulture == "ru" || cookieCulture == "en") { culture = cookieCulture; }
-        else culture = GetCultureFromRequest(context);
-
-        CultureInfo cultureInfo = new(culture);
-        CultureInfo.CurrentCulture = cultureInfo;
-        CultureInfo.CurrentUICulture = cultureInfo;
-
-        bool isRuPath = path.StartsWith("/ru", StringComparison.OrdinalIgnoreCase);
-        bool isRuCulture = culture == "ru";
-
-        if (isRuCulture && !isRuPath)
-        {
-            context.Response.Redirect(GetRuPath(path));
-            return;
-        }
-        else if (!isRuCulture && isRuPath)
-        {
-            context.Response.Redirect(GetEnPath(path));
-            return;
-        }
-    }
-    else
-    {
-        if (selectedCulture == "ru" || selectedCulture == "en")
-        {
-            culture = selectedCulture;
-            SaveCultureToCookie(context, culture);
-        }
-        else culture = GetCultureFromRequest(context);
-
-        CultureInfo cultureInfo = new(culture);
-        CultureInfo.CurrentCulture = cultureInfo;
-        CultureInfo.CurrentUICulture = cultureInfo;
-
-        string newPath = culture == "ru" ? GetRuPath(path) : GetEnPath(path);
-        context.Response.Redirect(newPath);
-
-        return;
-    }
+    CultureInfo cultureInfo = new(culture);
+    CultureInfo.CurrentCulture = cultureInfo;
+    CultureInfo.CurrentUICulture = cultureInfo;
 
     await next();
 });
@@ -86,11 +30,31 @@ VideoManager.Initialize();
 
 app.Run();
 
-string GetCultureFromRequest(HttpContext context)
+string DetermineCulture(HttpContext context)
 {
-    string culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    // 1. ?culture=
+    string? queryCulture = context.Request.Query["culture"];
+    if (queryCulture == "ru" || queryCulture == "en")
+    {
+        SaveCultureToCookie(context, queryCulture);
 
-    if (culture == "ru" || culture == "be" || culture == "uk") culture = "ru";
+        // Removing ?culture= from URL
+        IEnumerable<string> query = context.Request.Query.Where(kv => kv.Key != "culture").Select(kv => $"{Uri.EscapeDataString(kv.Key)}={Uri.EscapeDataString(kv.Value.ToString())}");
+        string newUrl = context.Request.Path + (query.Any() ? $"?{string.Join("&", query)}" : "");
+        context.Response.Redirect(newUrl);
+
+        return queryCulture;
+    }
+
+    // 2. Cookie
+    string? cookieCulture = context.Request.Cookies["culture"];
+    if (cookieCulture == "ru" || cookieCulture == "en") return cookieCulture;
+
+    // 3. else
+    string browserCulture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    string culture;
+
+    if (browserCulture == "ru" || browserCulture == "be" || browserCulture == "uk") culture = "ru";
     else culture = "en";
 
     SaveCultureToCookie(context, culture);
@@ -107,19 +71,4 @@ void SaveCultureToCookie(HttpContext context, string culture)
     };
 
     context.Response.Cookies.Append("culture", culture, options);
-}
-
-string GetRuPath(string path)
-{
-    if (path.StartsWith("/ru", StringComparison.OrdinalIgnoreCase)) return path;
-    return "/ru" + path;
-}
-string GetEnPath(string path)
-{
-    string newPath = "";
-
-    if (path.StartsWith("/ru", StringComparison.OrdinalIgnoreCase)) newPath = path[3..];
-    
-    if (newPath == "") return "/";
-    return newPath;
 }
