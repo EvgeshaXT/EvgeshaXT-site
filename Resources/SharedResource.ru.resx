@@ -23,65 +23,71 @@
   <data name="MenuVideos" xml:space="preserve">
     <value>Видео</value>
   </data>
-  <data name="MenuLoginTitle" xml:space="preserve">
+  <data name="MenuSignInTitle" xml:space="preserve">
     <value>Войти в аккаунт или зарегистрироваться</value>
   </data>
-  <data name="MenuLogin" xml:space="preserve">
+  <data name="MenuSignIn" xml:space="preserve">
     <value>Войти</value>
   </data>
 
-  <!-- Login Page -->
-  <data name="LoginPageTitle" xml:space="preserve">
+  <!-- SignIn Page -->
+  <data name="SignInPageTitle" xml:space="preserve">
     <value>Вход - Логово EvgeshaXT</value>
   </data>
-  <data name="LoginPageDescription" xml:space="preserve">
+  <data name="SignInPageDescription" xml:space="preserve">
     <value>Войдите в аккаунт или зарегистрируйтесь на сайте EvgeshaXT</value>
   </data>
-  <data name="LoginPageKeywords" xml:space="preserve">
+  <data name="SignInPageKeywords" xml:space="preserve">
     <value>EvgeshaXT, Вход, Регистрация, Аккаунт</value>
   </data>
-  <data name="LoginPageLoginPlaceholder" xml:space="preserve">
+  <data name="SignInPageNicknamePlaceholder" xml:space="preserve">
     <value>Логин</value>
   </data>
-  <data name="LoginPagePasswordPlaceholder" xml:space="preserve">
+  <data name="SignInPagePasswordPlaceholder" xml:space="preserve">
     <value>Пароль</value>
   </data>
-  <data name="LoginPageNoAccountYet" xml:space="preserve">
+  <data name="SignInPageNoAccountYet" xml:space="preserve">
     <value>Ещё нет аккаунта?</value>
   </data>
-  <data name="LoginPageCreateAccount" xml:space="preserve">
+  <data name="SignInPageCreateAccount" xml:space="preserve">
     <value>Зарегистрироваться</value>
   </data>
-  <data name="LoginPageSignIn" xml:space="preserve">
+  <data name="SignInPageSignIn" xml:space="preserve">
+    <value>Вход</value>
+  </data>
+  <data name="SignInPageSignInButton" xml:space="preserve">
     <value>Войти</value>
   </data>
 
-  <!-- Registration Page -->
-  <data name="RegistrationPageTitle" xml:space="preserve">
+  <!-- SignUp Page -->
+  <data name="SignUpPageTitle" xml:space="preserve">
     <value>Регистрация - Логово EvgeshaXT</value>
   </data>
-  <data name="RegistrationPageDescription" xml:space="preserve">
+  <data name="SignUpPageDescription" xml:space="preserve">
     <value>Зарегистрируйтесь или войдите в свой аккаунт на сайте EvgeshaXT</value>
   </data>
-  <data name="RegistrationPageKeywords" xml:space="preserve">
+  <data name="SignUpPageKeywords" xml:space="preserve">
     <value>EvgeshaXT, Вход, Регистрация, Аккаунт</value>
   </data>
-  <data name="RegistrationPageLoginPlaceholder" xml:space="preserve">
+  <data name="SignUpPageNicknamePlaceholder" xml:space="preserve">
     <value>Логин</value>
   </data>
-  <data name="RegistrationPagePasswordPlaceholder" xml:space="preserve">
+  <data name="SignUpPagePasswordPlaceholder" xml:space="preserve">
     <value>Пароль</value>
   </data>
-  <data name="RegistrationPageConfirmPasswordPlaceholder" xml:space="preserve">
-    <value>Повторите пароль</value>
+  <data name="SignUpPageConfirmPasswordPlaceholder" xml:space="preserve">
+    <value>Повтор пароля</value>
   </data>
-  <data name="RegistrationPageAlreadyHaveAccount" xml:space="preserve">
+  <data name="SignUpPageAlreadyHaveAccount" xml:space="preserve">
     <value>Уже есть аккаунт?</value>
   </data>
-  <data name="RegistrationPageLogin" xml:space="preserve">
+  <data name="SignUpPageSignIn" xml:space="preserve">
     <value>Войти</value>
   </data>
-  <data name="RegistrationPageSignUp" xml:space="preserve">
+  <data name="SignUpPageSignUp" xml:space="preserve">
+    <value>Регистрация</value>
+  </data>
+  <data name="SignUpPageSignUpButton" xml:space="preserve">
     <value>Создать аккаунт</value>
   </data>
 

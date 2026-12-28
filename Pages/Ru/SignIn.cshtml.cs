@@ -8,21 +8,21 @@ using System.Security.Claims;
 
 namespace EvgeshaXT.Pages.Ru;
 
-public class LoginModel : PageModel
+public class SignInModel : PageModel
 {
     ApplicationContext context;
-    public LoginModel(ApplicationContext db) => context = db;
+    public SignInModel(ApplicationContext db) => context = db;
     public string ErrorMessage { get; private set; } = "";
     public IActionResult OnGet()
     {        
         if (User.Identity?.IsAuthenticated == true) return RedirectToPage("/index");
         return Page();
     }
-    public async Task<IActionResult> OnPost(string login, string password)
+    public async Task<IActionResult> OnPost(string nickname, string password)
     {
-        if (string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(password)) return Page();
+        if (string.IsNullOrWhiteSpace(nickname) || string.IsNullOrWhiteSpace(password)) return Page();
 
-        User? user = await context.Users.FirstOrDefaultAsync(u => u.Nickname == login);
+        User? user = await context.Users.FirstOrDefaultAsync(u => u.Nickname == nickname);
         if (user == null)
         {
             ErrorMessage = "Пользователь не найден";
@@ -40,7 +40,7 @@ public class LoginModel : PageModel
             new Claim(ClaimTypes.NameIdentifier, user.Id.ToString())
         ];
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme)));
-        Console.WriteLine($"info: {DateTime.Now} The user has logged in: {login} ({user.Id})");
+        Console.WriteLine($"info: {DateTime.Now} The user has logged in: {nickname} ({user.Id})");
 
         return RedirectToPage("/index");
     }

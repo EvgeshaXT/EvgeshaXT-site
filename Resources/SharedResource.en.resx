@@ -23,65 +23,71 @@
   <data name="MenuVideos" xml:space="preserve">
     <value>Videos</value>
   </data>
-  <data name="MenuLoginTitle" xml:space="preserve">
+  <data name="MenuSignInTitle" xml:space="preserve">
     <value>Sign in or create an account</value>
   </data>
-  <data name="MenuLogin" xml:space="preserve">
+  <data name="MenuSignIn" xml:space="preserve">
     <value>Sign in</value>
   </data>
 
-  <!-- Login Page -->
-  <data name="LoginPageTitle" xml:space="preserve">
+  <!-- SignIn Page -->
+  <data name="SignInPageTitle" xml:space="preserve">
     <value>Sign in - EvgeshaXT's Den</value>
   </data>
-  <data name="LoginPageDescription" xml:space="preserve">
-    <value>Sign in or create an account on the EvgeshaX site</value>
+  <data name="SignInPageDescription" xml:space="preserve">
+    <value>Sign in or create an account on the EvgeshaXT's site</value>
   </data>
-  <data name="LoginPageKeywords" xml:space="preserve">
-    <value>EvgeshaXT, Login, Registration, Account</value>
+  <data name="SignInPageKeywords" xml:space="preserve">
+    <value>EvgeshaXT, Sign in, Sign up, Account</value>
   </data>
-  <data name="LoginPageLoginPlaceholder" xml:space="preserve">
-    <value>Login</value>
+  <data name="SignInPageNicknamePlaceholder" xml:space="preserve">
+    <value>Nickname</value>
   </data>
-  <data name="LoginPagePasswordPlaceholder" xml:space="preserve">
+  <data name="SignInPagePasswordPlaceholder" xml:space="preserve">
     <value>Password</value>
   </data>
-  <data name="LoginPageNoAccountYet" xml:space="preserve">
+  <data name="SignInPageNoAccountYet" xml:space="preserve">
     <value>No account yet?</value>
   </data>
-  <data name="LoginPageCreateAccount" xml:space="preserve">
+  <data name="SignInPageCreateAccount" xml:space="preserve">
     <value>Create account</value>
   </data>
-  <data name="LoginPageSignIn" xml:space="preserve">
+  <data name="SignInPageSignIn" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="SignInPageSignInButton" xml:space="preserve">
     <value>Sign in</value>
   </data>
 
-  <!-- Registration Page -->
-  <data name="RegistrationPageTitle" xml:space="preserve">
-    <value>Registration - EvgeshaXT's Den</value>
+  <!-- SignUp Page -->
+  <data name="SignUpPageTitle" xml:space="preserve">
+    <value>Sign up - EvgeshaXT's Den</value>
   </data>
-  <data name="RegistrationPageDescription" xml:space="preserve">
-    <value>Create an account or sign in on the EvgeshaX site</value>
+  <data name="SignUpPageDescription" xml:space="preserve">
+    <value>Sign up or sign in on the EvgeshaXT's site</value>
   </data>
-  <data name="RegistrationPageKeywords" xml:space="preserve">
-    <value>EvgeshaXT, Login, Registration, Account</value>
+  <data name="SignUpPageKeywords" xml:space="preserve">
+    <value>EvgeshaXT, Sign in, Sign up, Account</value>
   </data>
-  <data name="RegistrationPageLoginPlaceholder" xml:space="preserve">
-    <value>Login</value>
+  <data name="SignUpPageNicknamePlaceholder" xml:space="preserve">
+    <value>Nickname</value>
   </data>
-  <data name="RegistrationPagePasswordPlaceholder" xml:space="preserve">
+  <data name="SignUpPagePasswordPlaceholder" xml:space="preserve">
     <value>Password</value>
   </data>
-  <data name="RegistrationPageConfirmPasswordPlaceholder" xml:space="preserve">
+  <data name="SignUpPageConfirmPasswordPlaceholder" xml:space="preserve">
     <value>Retype password</value>
   </data>
-  <data name="RegistrationPageAlreadyHaveAccount" xml:space="preserve">
+  <data name="SignUpPageAlreadyHaveAccount" xml:space="preserve">
     <value>Already have account?</value>
   </data>
-  <data name="RegistrationPageLogin" xml:space="preserve">
+  <data name="SignUpPageSignIn" xml:space="preserve">
     <value>Sign in</value>
   </data>
-  <data name="RegistrationPageSignUp" xml:space="preserve">
+  <data name="SignUpPageSignUp" xml:space="preserve">
+    <value>Sign up</value>
+  </data>
+  <data name="SignUpPageSignUpButton" xml:space="preserve">
     <value>Sign up</value>
   </data>
 

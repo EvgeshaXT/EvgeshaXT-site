@@ -1,0 +1,32 @@
+@page
+
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> Localizer
+
+@model EvgeshaXT.Pages.Ru.SignInModel
+@{
+    ViewData["Title"] = @Localizer["SignInPageTitle"];
+}
+@section MetaTags {
+    <meta name="description" content="@Localizer["SignInPageDescription"]" />
+    <meta name="keywords" content="@Localizer["SignInPageKeywords"]" />
+}
+
+<div>
+    <form method="post">
+        @Html.AntiForgeryToken()
+        <fieldset>
+            <legend>@Localizer["SignInPageSignIn"]</legend>
+            <input type="text" name="nickname" placeholder="@Localizer["SignInPageNicknamePlaceholder"]" maxlength="24" required />
+            <input type="password" name="password" placeholder="@Localizer["SignInPagePasswordPlaceholder"]" maxlength="128" required />
+            <p class="error-message">@Model.ErrorMessage</p>
+            <div class="bottom">
+                <div class="to-registration">
+                    <label>@Localizer["SignInPageNoAccountYet"]</label> 
+                    <a href="/signup" translate="yes">@Localizer["SignInPageCreateAccount"]</a>
+                </div>
+                <button type="submit">@Localizer["SignInPageSignInButton"]</button>
+            </div>
+        </fieldset>
+    </form>
+</div>
