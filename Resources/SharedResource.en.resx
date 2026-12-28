@@ -58,6 +58,12 @@
   <data name="SignInPageSignInButton" xml:space="preserve">
     <value>Sign in</value>
   </data>
+  <data name="SignInPageErrorUserNotFound" xml:space="preserve">
+    <value>User not found</value>
+  </data>
+  <data name="SignInPageErrorIncorrectPassword" xml:space="preserve">
+    <value>Incorrect password</value>
+  </data>
 
   <!-- SignUp Page -->
   <data name="SignUpPageTitle" xml:space="preserve">
@@ -89,6 +95,12 @@
   </data>
   <data name="SignUpPageSignUpButton" xml:space="preserve">
     <value>Sign up</value>
+  </data>
+  <data name="SignUpPageErrorAUserWithThatNicknameIsAlreadyTaken" xml:space="preserve">
+    <value>A user with that nickname is already taken</value>
+  </data>
+  <data name="SignUpPageErrorThePasswordsDoNotMatch" xml:space="preserve">
+    <value>The passwords don't match</value>
   </data>
 
   <!-- Index Page -->

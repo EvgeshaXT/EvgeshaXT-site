@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 using System.Security.Claims;
 
 namespace EvgeshaXT.Pages;
@@ -11,19 +12,24 @@ namespace EvgeshaXT.Pages;
 public class SignUpModel : PageModel
 {
     ApplicationContext context;
-    public SignUpModel(ApplicationContext db) => context = db;
+    readonly IStringLocalizer<SharedResource> _localizer;
     public string ErrorMessage { get; private set; } = "";
+    public SignUpModel(ApplicationContext db, IStringLocalizer<SharedResource> localizer)
+    {
+        context = db;
+        _localizer = localizer;
+    }
     public async Task<IActionResult> OnPost(string nickname, string password, string confirmPassword)
     {
         if (string.IsNullOrWhiteSpace(nickname) || string.IsNullOrWhiteSpace(password)) return Page();
-        if (password != confirmPassword)
-        {
-            ErrorMessage = "The passwords do not match";
-            return Page();
-        }
         if (await context.Users.AnyAsync(u => u.Nickname == nickname))
         {
-            ErrorMessage = "A user with that nickname is already taken";
+            ErrorMessage = _localizer["SignUpPageErrorAUserWithThatNicknameIsAlreadyTaken"];
+            return Page();
+        }
+        if (password != confirmPassword)
+        {
+            ErrorMessage = _localizer["SignUpPageErrorThePasswordsDoNotMatch"];
             return Page();
         }
 

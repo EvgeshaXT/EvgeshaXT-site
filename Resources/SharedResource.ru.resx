@@ -58,6 +58,12 @@
   <data name="SignInPageSignInButton" xml:space="preserve">
     <value>Войти</value>
   </data>
+  <data name="SignInPageErrorUserNotFound" xml:space="preserve">
+    <value>Пользователь не найден</value>
+  </data>
+  <data name="SignInPageErrorIncorrectPassword" xml:space="preserve">
+    <value>Неверный пароль</value>
+  </data>
 
   <!-- SignUp Page -->
   <data name="SignUpPageTitle" xml:space="preserve">
@@ -89,6 +95,12 @@
   </data>
   <data name="SignUpPageSignUpButton" xml:space="preserve">
     <value>Создать аккаунт</value>
+  </data>
+  <data name="SignUpPageErrorAUserWithThatNicknameIsAlreadyTaken" xml:space="preserve">
+    <value>Пользователь с таким ником уже существует</value>
+  </data>
+  <data name="SignUpPageErrorThePasswordsDoNotMatch" xml:space="preserve">
+    <value>Пароли не совпадают</value>
   </data>
 
   <!-- Index Page -->

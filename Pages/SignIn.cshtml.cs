@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 using System.Security.Claims;
 
 namespace EvgeshaXT.Pages;
@@ -11,8 +12,13 @@ namespace EvgeshaXT.Pages;
 public class SignInModel : PageModel
 {
     ApplicationContext context;
-    public SignInModel(ApplicationContext db) => context = db;
+    readonly IStringLocalizer<SharedResource> _localizer;
     public string ErrorMessage { get; private set; } = "";
+    public SignInModel(ApplicationContext db, IStringLocalizer<SharedResource> localizer)
+    {
+        context = db;
+        _localizer = localizer;
+    }
     public IActionResult OnGet()
     {        
         if (User.Identity?.IsAuthenticated == true) return RedirectToPage("/index");
@@ -25,12 +31,12 @@ public class SignInModel : PageModel
         User? user = await context.Users.FirstOrDefaultAsync(u => u.Nickname == nickname);
         if (user == null)
         {
-            ErrorMessage = "User not found";
+            ErrorMessage = _localizer["SignInPageErrorUserNotFound"];
             return Page();
         }
         if (!BCrypt.Net.BCrypt.Verify(password, user.Password))
         {
-            ErrorMessage = "Incorrect password";
+            ErrorMessage = _localizer["SignInPageErrorIncorrectPassword"];
             return Page();
         }
         
