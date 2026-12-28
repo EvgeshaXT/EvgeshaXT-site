@@ -57,6 +57,6 @@ public class SignUpModel : PageModel
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme)));
         Console.WriteLine($"info: {DateTime.Now} The user has logged in: {nickname} ({user.Id})");
 
-        return RedirectToPage("/index");
+        return Redirect("/");
     }
 }
