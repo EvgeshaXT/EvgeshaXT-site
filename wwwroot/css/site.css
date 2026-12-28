@@ -102,8 +102,8 @@ form fieldset {
 }
 
 form input, button {
-    margin: 10px;
     font-size: 32px;
+    margin: 10px;
 }
 form input::selection { background-color: oklch(77.15% 0.0367 226.832) }
 form button::selection { background-color: oklch(77.15% 0.0367 226.832) }
@@ -176,7 +176,7 @@ div.video-card {
 div.video-card h3 {
     overflow-wrap: break-word;
     max-width: 512px;
-    padding-left: 16px;
+    padding: 0 16px;
 }
 
 div.video-info {
@@ -205,7 +205,14 @@ video { max-width: 512px; }
 @media (max-device-width: 540px) {
     header { overflow-x: auto; }
     header a { white-space: nowrap; }
-    
+
+    form fieldset {
+        font-size: 32px;
+        padding: 12px;
+    }
+    form input, button { font-size: 24px; }
+    div.to-registration a { font-size: 20px; }
+
     h1 { font-size: 32px; }
     h2 { font-size: 24px; }
     h3 { font-size: 20px; }
