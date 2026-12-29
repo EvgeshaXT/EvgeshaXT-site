@@ -1,4 +1,4 @@
-@page "/{nickname:minlength(1)}"
+@page "/{nickname:regex(^[[a-zA-Z0-9_]]+$)}"
 
 @using Microsoft.Extensions.Localization
 @inject IStringLocalizer<SharedResource> Localizer
