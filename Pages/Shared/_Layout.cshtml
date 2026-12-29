@@ -41,9 +41,16 @@
                 </form>
                 @if (isSignedIn)
                 {
-                    <a class="user-profile" href="/users/@userName">
-                        <img src="~/user.png"/>
-                    </a>
+                    <div class="account-menu">
+                        <a class="user-profile" href="/users/@userName">
+                            <img src="~/user.png"/>
+                        </a>
+
+                        <div class="dropdown">
+                            <a href="/users/@userName">Мой профиль</a>
+                            <a href="/logout">Выйти</a>
+                        </div>
+                    </div>
                 }
                 else
                 {

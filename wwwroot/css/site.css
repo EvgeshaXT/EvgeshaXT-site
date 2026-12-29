@@ -99,6 +99,23 @@ header div.header-right a.user-profile img {
     height: 36px;
 }
 
+.account-menu { position: relative; }
+.dropdown {
+    background-color: oklch(19.794% 0.00588 271.183);
+    border: 1px solid oklch(45% 0.01 271.183);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px oklch(0% 0 0 / 0.5);
+    display: none;
+    padding: 5px;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 200px;
+}
+
+.account-menu:hover .dropdown { display: block; }
+.dropdown a { display: block; }
+
 ::selection { background-color: oklch(14.794% 0.00588 271.183); }
 
 main {
