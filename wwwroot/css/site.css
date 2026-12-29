@@ -83,20 +83,24 @@ header .header-right select:hover {
     background-color: oklch(29.794% 0.00588 271.183);
 }
 
-header div.header-right a.user-profile {
+button.user-profile {
+    background-color: transparent;
     border: 0;
     margin: 5px;
     width: 40px;
     height: 40px;
-
     display: flex;
     justify-content: center;
     align-items: center;
 }
-
-header div.header-right a.user-profile img {
-    width: 36px;
-    height: 36px;
+button.user-profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+}
+button.user-profile img:hover {
+    background-color: oklch(29.794% 0.00588 271.183);
+    transition: all 250ms;
 }
 
 .account-menu { position: relative; }
@@ -112,8 +116,10 @@ header div.header-right a.user-profile img {
     right: 0;
     width: 200px;
 }
-
-.account-menu:hover .dropdown { display: block; }
+.account-menu.open .dropdown {
+    display:block;
+    transition: all 250ms;
+}
 .dropdown a { display: block; }
 
 ::selection { background-color: oklch(14.794% 0.00588 271.183); }

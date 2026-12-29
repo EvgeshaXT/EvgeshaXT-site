@@ -29,6 +29,12 @@
   <data name="MenuSignIn" xml:space="preserve">
     <value>Войти</value>
   </data>
+  <data name="MenuMyProfile" xml:space="preserve">
+    <value>Мой профиль</value>
+  </data>
+  <data name="MenuLogOut" xml:space="preserve">
+    <value>Выйти</value>
+  </data>
 
   <!-- SignIn Page -->
   <data name="SignInPageTitle" xml:space="preserve">

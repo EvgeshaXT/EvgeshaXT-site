@@ -42,13 +42,13 @@
                 @if (isSignedIn)
                 {
                     <div class="account-menu">
-                        <a class="user-profile" href="/users/@userName">
+                        <button type="button" class="user-profile" id="profileBtn">
                             <img src="~/user.png"/>
-                        </a>
+                        </button>
 
-                        <div class="dropdown">
-                            <a href="/users/@userName">Мой профиль</a>
-                            <a href="/logout">Выйти</a>
+                        <div class="dropdown" id="accountDropdown">
+                            <a href="/users/@userName">@Localizer["MenuMyProfile"]</a>
+                            <a href="/logout">@Localizer["MenuLogOut"]</a>
                         </div>
                     </div>
                 }
@@ -61,5 +61,20 @@
         <main>
             @RenderBody()
         </main>
+        <script>
+            const btn = document.getElementById('profileBtn');
+            const menu = btn?.closest('.account-menu');
+
+            btn?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                menu.classList.toggle('open');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!menu?.contains(e.target)) {
+                    menu.classList.remove('open');
+                }
+            });
+        </script>
     </body>
 </html>
