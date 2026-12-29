@@ -113,6 +113,9 @@
   <data name="UserPageKeywords" xml:space="preserve">
     <value>EvgeshaXT, User, Profile</value>
   </data>
+  <data name="UserPageErrorNotFound" xml:space="preserve">
+    <value>Page not found</value>
+  </data>
 
   <!-- Index Page -->
   <data name="IndexPageTitle" xml:space="preserve">

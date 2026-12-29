@@ -1,15 +1,33 @@
+using EvgeshaXT.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using System.Security.Claims;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace EvgeshaXT.Pages;
 
 public class UserModel : PageModel
 {
+    ApplicationContext context;
+    readonly IStringLocalizer<SharedResource> _localizer;
+    public string ErrorMessage { get; private set; } = "";
     public string? UserName { get; private set; } = "";
-    public async Task<IActionResult> OnGet()
-    {       
-        UserName = User.FindFirst(ClaimTypes.Name)?.Value;
-        return Page();
+    public UserModel(ApplicationContext db, IStringLocalizer<SharedResource> localizer)
+    {
+        context = db;
+        _localizer = localizer;
+    }
+    public async void OnGet(string nickname)
+    {
+        User? user = await context.Users.FirstOrDefaultAsync(u => u.Nickname == nickname);
+        if (user == null)
+        {
+            ErrorMessage = _localizer["UserPageErrorNotFound"];
+            UserName = "Not Found";
+
+            return;
+        }
+
+        UserName = nickname;
     }
 }
