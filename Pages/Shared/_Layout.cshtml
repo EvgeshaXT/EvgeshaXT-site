@@ -3,7 +3,8 @@
 
 @{
     bool isRu = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ru";
-    string prefix = isRu ? "/ru" : "";
+    bool isSignedIn = User.Identity?.IsAuthenticated == true;
+    string? userName = User.Identity?.Name;
 }
 
 <!DOCTYPE html>
@@ -38,7 +39,16 @@
                         <option value="ru" @(isRu ? "selected" : "")>Русский</option>
                     </select>
                 </form>
-                <a href="/signin" translate="yes" title="@Localizer["MenuSignInTitle"]">@Localizer["MenuSignIn"]</a>
+                @if (isSignedIn)
+                {
+                    <a class="user-profile" href="/@userName">
+                        <img src="~/user.png"/>
+                    </a>
+                }
+                else
+                {
+                    <a href="/signin" translate="yes" title="@Localizer["MenuSignInTitle"]">@Localizer["MenuSignIn"]</a>
+                }
             </div>
         </header>
         <main>

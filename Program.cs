@@ -78,7 +78,6 @@ app.Use(async (context, next) =>
             return;
         }
     }
-    // 3. Accept-Language
     else
     {
         string browserCulture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;

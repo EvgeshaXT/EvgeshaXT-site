@@ -103,6 +103,17 @@
     <value>Пароли не совпадают</value>
   </data>
 
+  <!-- User Page -->
+  <data name="UserPageDescriptionBegin" xml:space="preserve">
+    <value>Профиль пользователя</value>
+  </data>
+  <data name="UserPageDescriptionEnd" xml:space="preserve">
+    <value>на сайте EvgeshaXT</value>
+  </data>
+  <data name="UserPageKeywords" xml:space="preserve">
+    <value>EvgeshaXT, Пользователь, Profile</value>
+  </data>
+
   <!-- Index Page -->
   <data name="IndexPageTitle" xml:space="preserve">
     <value>Логово EvgeshaXT</value>

@@ -103,6 +103,17 @@
     <value>The passwords don't match</value>
   </data>
 
+  <!-- User Page -->
+  <data name="UserPageDescriptionBegin" xml:space="preserve">
+    <value>The user profile of</value>
+  </data>
+  <data name="UserPageDescriptionEnd" xml:space="preserve">
+    <value>on the EvgeshaXT website</value>
+  </data>
+  <data name="UserPageKeywords" xml:space="preserve">
+    <value>EvgeshaXT, User, Profile</value>
+  </data>
+
   <!-- Index Page -->
   <data name="IndexPageTitle" xml:space="preserve">
     <value>EvgeshaXT's Den</value>

@@ -83,6 +83,22 @@ header .header-right select:hover {
     background-color: oklch(29.794% 0.00588 271.183);
 }
 
+header div.header-right a.user-profile {
+    border: 0;
+    margin: 5px;
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+header div.header-right a.user-profile img {
+    width: 36px;
+    height: 36px;
+}
+
 ::selection { background-color: oklch(14.794% 0.00588 271.183); }
 
 main {
