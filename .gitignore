@@ -5,6 +5,7 @@ obj/
 test.cshtml
 test.cshtml.cs
 lib/
+wwwroot/users/
 wwwroot/Videos/
 appsettings.Development.json
 log.txt
