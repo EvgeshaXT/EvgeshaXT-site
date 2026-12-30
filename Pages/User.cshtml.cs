@@ -42,7 +42,7 @@ public class UserModel : PageModel
 
         if (avatar == null || avatar.Length == 0) return RedirectToPage(new { nickname });
         if (avatar.Length > 4 * 1024 * 1024) return RedirectToPage(new { nickname });
-        if (!avatar.ContentType.StartsWith("image/")) return RedirectToPage(new { nickname });
+        if (!await CheckImageFormat(avatar)) return RedirectToPage(new { nickname });
 
         User? user = await context.Users.FirstOrDefaultAsync(u => u.Nickname.ToLower() == nickname.ToLower());
         if (user == null) return RedirectToPage(new { nickname });
@@ -67,5 +67,26 @@ public class UserModel : PageModel
         }
         
         return RedirectToPage(new { nickname });
+    }
+
+    static async Task<bool> CheckImageFormat(IFormFile avatar)
+    {
+        using Stream stream1 = avatar.OpenReadStream();
+        byte[] header = new byte[8];
+        int totalRead = 0;
+
+        while (totalRead < header.Length)
+        {
+            int read = await stream1.ReadAsync(header.AsMemory(totalRead));
+            if (read == 0) break;
+
+            totalRead += read;
+        }
+
+        string hex = Convert.ToHexString(header, 0, totalRead);
+
+        if (hex.StartsWith("89504E470D0A1A0A")) return true; // PNG
+        if (hex.StartsWith("FFD8FF")) return true; // JPEG
+        return false;
     }
 }
