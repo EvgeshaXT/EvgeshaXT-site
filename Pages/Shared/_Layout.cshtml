@@ -61,20 +61,6 @@
         <main>
             @RenderBody()
         </main>
-        <script>
-            const btn = document.getElementById('profileBtn');
-            const menu = btn?.closest('.account-menu');
-
-            btn?.addEventListener('click', (e) => {
-                e.stopPropagation();
-                menu.classList.toggle('open');
-            });
-
-            document.addEventListener('click', (e) => {
-                if (!menu?.contains(e.target)) {
-                    menu.classList.remove('open');
-                }
-            });
-        </script>
+        <script type="text/javascript" src="~/js/layout.js" asp-append-version="true"></script>
     </body>
 </html>

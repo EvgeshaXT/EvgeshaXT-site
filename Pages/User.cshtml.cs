@@ -10,6 +10,7 @@ public class UserModel : PageModel
 {
     ApplicationContext context;
     readonly IStringLocalizer<SharedResource> _localizer;
+    public bool IsNotFound { get; private set; } = false;
     public string ErrorMessage { get; private set; } = "";
     public string? UserName { get; private set; } = "";
     public UserModel(ApplicationContext db, IStringLocalizer<SharedResource> localizer)
@@ -22,6 +23,7 @@ public class UserModel : PageModel
         User? user = await context.Users.FirstOrDefaultAsync(u => u.Nickname == nickname);
         if (user == null)
         {
+            IsNotFound = true;
             ErrorMessage = _localizer["UserPageErrorNotFound"];
             UserName = "Not Found";
 

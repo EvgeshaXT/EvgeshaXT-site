@@ -97,11 +97,10 @@ button.user-profile img {
     width: 40px;
     height: 40px;
     border-radius: 20px;
+    box-sizing: content-box;
 }
-button.user-profile img:hover {
-    background-color: oklch(29.794% 0.00588 271.183);
-    transition: all 250ms;
-}
+button.user-profile img:active { box-shadow: 0 0 0 0.75px #3da3fb; }
+button.user-profile img:hover { cursor: pointer; }
 
 .account-menu { position: relative; }
 .dropdown {
@@ -240,6 +239,17 @@ div.directory-card h3 {
 div.directory-card img {  max-width: 512px; }
 
 video { max-width: 512px; }
+
+div.user-profile {
+    display: flex;
+}
+div.user-profile img {
+    margin: 25px;
+}
+div.user-profile h1 {
+    font-size: 64px;
+    margin: 25px;
+}
 
 @media (max-device-width: 540px) {
     header { overflow-x: auto; }

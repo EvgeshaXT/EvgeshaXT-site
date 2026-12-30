@@ -4,7 +4,6 @@ bin/
 obj/
 test.cshtml
 test.cshtml.cs
-js/
 lib/
 wwwroot/Videos/
 appsettings.Development.json

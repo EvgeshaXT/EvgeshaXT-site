@@ -15,5 +15,15 @@
 }
 
 <div class="content">
-    <p class="error-message">@Model.ErrorMessage</p>
+    @if (Model.IsNotFound)
+    {
+        <p class="error-message">@Model.ErrorMessage</p>
+    }
+    else
+    {
+        <div class="content-item user-profile">
+            <img src="~/user.png" width="256" height="256" />
+            <h1>@Model.UserName</h1>
+        </div>
+    }
 </div>
