@@ -1,3 +1,16 @@
+:root {
+    --accent-color: #d5a800;
+    --main-color-darker2: oklch(14.794% 0.00588 271.183);
+    --main-color-darker: oklch(19.794% 0.00588 271.183);
+    --main-color: oklch(24.794% 0.00588 271.183);
+    --main-color-lighter: oklch(29.794% 0.00588 271.183);
+    --main-color-lighter2: oklch(34.794% 0.00588 271.183);
+    --white-color: #fff;
+
+    --border: 1px solid oklch(44.794% 0.00588 271.183);
+    --header-height: 55px;
+}
+
 * { box-sizing: border-box; }
 
 html, body, div, span, h1, h2, h3, h4, h5, h6, p, a, img, dl, dt, dd, 
@@ -10,25 +23,39 @@ ol, ul, li, form, table, caption, tr, th, td, article, aside, footer, header {
 }
 
 body {
-    background-color: oklch(24.794% 0.00588 271.183);
-    color: #ffffff;
+    background-color: var(--main-color);
+    color: var(--white-color);
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     font-size: 22px;
     text-align: center;
 }
 
+h1 {
+    font-size: 40px;
+    margin: 12px;
+}
+
+h2 {
+    font-size: 32px;
+    margin: 12px 0 12px 10%;
+    text-align: left;
+}
+
+h3 { font-size: 22px; }
+h4 { font-size: 20px; }
+
 a {
-    color: rgb(255, 255, 255);
+    color: var(--white-color);
     text-decoration: none;
 }
 
 header {
     align-items: center;
-    background-color: oklch(24.794% 0.00588 271.183);
+    background-color: var(--main-color);
     display: grid;
     grid: auto / 1fr auto;
     font-size: 24px;
-    height: 55px;
+    height: var(--header-height);
     padding-left: 32px;
     
     position: fixed;
@@ -46,13 +73,13 @@ header a {
     padding: 5px 10px;
     transition: all 250ms;
 }
-header a:hover { background-color: oklch(34.794% 0.00588 271.183); }
+header a:hover { background-color: var(--main-color-lighter2); }
 
 ul.nav #EvgeshaXT {
-    color: #d5a800;
+    color: var(--accent-color);
     font-weight: bold;
 }
-ul.nav #EvgeshaXT:hover { background-color: oklch(24.794% 0.00588 271.183); }
+ul.nav #EvgeshaXT:hover { background-color: var(--main-color); }
 
 header div.header-right {
     align-items: center;
@@ -61,11 +88,12 @@ header div.header-right {
 }
 
 header div.header-right select,
-header div.header-right a {
-    background-color: oklch(24.794% 0.00588 271.183);
-    border: 1px solid oklch(45% 0.01 271.183);
+header div.header-right a,
+.dropdown-logout {
+    background-color: var(--main-color);
+    border: var(--border);
     border-radius: 4px;
-    color: #ffffff;
+    color: var(--white-color);
     font-size: 20px;
     margin: 5px 10px;
     padding: 5px 10px;
@@ -79,8 +107,9 @@ header .header-right select {
 }
 
 header .header-right a:hover,
-header .header-right select:hover {
-    background-color: oklch(29.794% 0.00588 271.183);
+header .header-right select:hover,
+.dropdown-logout:hover {
+    background-color: var(--main-color-lighter);
 }
 
 button.user-profile {
@@ -93,28 +122,31 @@ button.user-profile {
     justify-content: center;
     align-items: center;
 }
+
+button.user-profile img,
+.user-profile-img {
+    border-radius: 50%;
+}
+
 button.user-profile img {
     width: 40px;
     height: 40px;
-    border-radius: 20px;
-    box-sizing: content-box;
 }
-button.user-profile img:active { box-shadow: 0 0 0 0.75px #3da3fb; }
+button.user-profile img:active { box-shadow: 0 0 0 0.75px var(--accent-color); }
 button.user-profile img:hover {
-    background-color: oklch(29.794% 0.00588 271.183);
+    background-color: var(--main-color-lighter);
     cursor: pointer;
 }
 
-.account-menu { position: relative; }
 .dropdown {
-    background-color: oklch(19.794% 0.00588 271.183);
-    border: 1px solid oklch(45% 0.01 271.183);
+    background-color: var(--main-color-darker);
+    border: var(--border);
     border-radius: 8px;
     box-shadow: 0 8px 24px oklch(0% 0 0 / 0.5);
     display: none;
     padding: 5px;
     position: fixed;
-    top: 55px;
+    top: var(--header-height);
     right: 10px;
     width: 200px;
 }
@@ -126,27 +158,16 @@ button.user-profile img:hover {
 .dropdown-logout {
     display: block;
     width: calc(100% - 20px);
-    height: 40px;
-    margin: 5px 10px;
-    padding: 5px 10px;
-
-    background-color: oklch(24.794% 0.00588 271.183);
-    border: 1px solid oklch(45% 0.01 271.183);
-    border-radius: 4px;
-    color: #fff;
-
     font-family: inherit;
-    font-size: 20px;
     cursor: pointer;
     transition: all 250ms;
 }
-.dropdown-logout:hover { background-color: oklch(29.794% 0.00588 271.183); }
 
-::selection { background-color: oklch(14.794% 0.00588 271.183); }
+::selection { background-color: var(--main-color-darker2); }
 
 main {
-    padding-top: 55px;
-    min-height: calc(100vh - 55px);
+    padding-top: var(--header-height);
+    min-height: calc(100vh - var(--header-height));
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -160,12 +181,14 @@ form fieldset {
     font-size: 40px;
 }
 
-form input, button {
+form input, form button {
     font-size: 32px;
     margin: 10px;
 }
-form input::selection { background-color: oklch(77.15% 0.0367 226.832) }
-form button::selection { background-color: oklch(77.15% 0.0367 226.832) }
+form input::selection,
+form button::selection {
+    background-color: oklch(77.15% 0.0367 226.832)
+}
 
 p.error-message {
     color: red;
@@ -186,7 +209,7 @@ div.to-registration {
     margin: 10px;
 }
 div.to-registration a {
-    color: #d5a800;
+    color: var(--accent-color);
     font-size: 22px;
 }
 
@@ -194,20 +217,8 @@ label {
     font-size: 20px;
 }
 
-h1 {
-    font-size: 40px;
-    margin: 12px;
-}
-h2 {
-    font-size: 32px;
-    margin: 12px 0 12px 10%;
-    text-align: left;
-}
-h3 { font-size: 22px; }
-h4 { font-size: 20px; }
-
 hr {
-    border: 1px solid oklch(44.794% 0.00588 271.183);
+    border: var(--border);
     margin: 32px 200px;
 }
 
@@ -230,13 +241,19 @@ div.cards-section {
     margin: 32px;
 }
 
+div.video-card h4,
+div.directory-card h3,
+div.directory-card img,
+video {
+    max-width: 512px;
+}
+
 div.video-card {
-    border: 1px solid oklch(44.794% 0.00588 271.183);
+    border: var(--border);
     text-align: left;
 }
 div.video-card h4 {
     overflow-wrap: break-word;
-    max-width: 512px;
     padding: 0 16px;
 }
 
@@ -251,17 +268,13 @@ div.video-info p {
 }
 
 div.directory-card {
-    border: 1px solid oklch(44.794% 0.00588 271.183);
+    border: var(--border);
     text-align: center;
 }
 div.directory-card h3 {
     overflow-wrap: break-word;
-    max-width: 512px;
     padding: 8px 16px 16px 16px;
 }
-div.directory-card img {  max-width: 512px; }
-
-video { max-width: 512px; }
 
 div.user-profile {
     display: flex;
@@ -274,10 +287,7 @@ div.user-profile h1 {
 .user-profile-img {
     width: 300px;
     height: 300px;
-    border-radius: 150px;
-    margin: 0px;
 }
-.user-profile-img:hover { cursor: pointer; } 
 
 .tooltip {
     display: inline-block;
@@ -292,7 +302,7 @@ div.user-profile h1 {
 .avatar-input { display: none; }
 
 .tooltip-text {
-    background-color: oklch(34.794% 0.00588 271.183);
+    background-color: var(--main-color-lighter2);
     border-radius: 10px;
     display: none;
     font-size: 16px;
@@ -318,7 +328,7 @@ div.user-profile h1 {
         font-size: 32px;
         padding: 12px;
     }
-    form input, button { font-size: 24px; }
+    form input, form button { font-size: 24px; }
     div.to-registration a { font-size: 20px; }
 
     h1 { font-size: 32px; }

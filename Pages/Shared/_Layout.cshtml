@@ -59,7 +59,7 @@
                 {
                     <div class="account-menu">
                         <button type="button" class="user-profile" id="profileBtn">
-                            <img src="@(isHaveAvatar ? avatarUrl : Url.Content("~/user.png"))" />
+                            <img src="@(isHaveAvatar ? avatarUrl : Url.Content(contentPath: "~/users/avatars/default.png"))" />
                         </button>
 
                         <div class="dropdown" id="accountDropdown">

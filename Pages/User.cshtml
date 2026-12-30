@@ -30,7 +30,7 @@
                         <input type="hidden" name="nickname" value="@Model.UserName" />
                         <input class="avatar-input" type="file" accept="image/*" name="avatar" onchange="this.form.submit()" />
                     </form>
-                    <img src="@(string.IsNullOrEmpty(Model.AvatarUrl) ? Url.Content("~/user.png") : Model.AvatarUrl)" class="tooltip-toggle user-profile-img" id="avatarPreview" />
+                    <img src="@(string.IsNullOrEmpty(Model.AvatarUrl) ? Url.Content("~/users/avatars/default.png") : Model.AvatarUrl)" class="tooltip-toggle user-profile-img" id="avatarPreview" />
                 </label>
                 <span class="tooltip-text">@Localizer["UserPageChangeYourAvatar"]</span>
             </span>
