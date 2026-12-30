@@ -17,9 +17,9 @@
         @Html.AntiForgeryToken()
         <fieldset>
             <legend>@Localizer["SignUpPageSignUp"]</legend>
-            <input type="text" name="nickname" placeholder="@Localizer["SignUpPageNicknamePlaceholder"]" maxlength="24" required />
-            <input type="password" name="password" placeholder="@Localizer["SignUpPagePasswordPlaceholder"]" maxlength="128" required />
-            <input type="password" name="confirmPassword" placeholder="@Localizer["SignUpPageConfirmPasswordPlaceholder"]" maxlength="128" required />
+            <input type="text" name="nickname" placeholder="@Localizer["SignUpPageNicknamePlaceholder"]" required />
+            <input type="password" name="password" placeholder="@Localizer["SignUpPagePasswordPlaceholder"]" required />
+            <input type="password" name="confirmPassword" placeholder="@Localizer["SignUpPageConfirmPasswordPlaceholder"]" required />
             <p class="error-message">@Model.ErrorMessage</p>
             <div class="bottom">
                 <div class="to-registration">

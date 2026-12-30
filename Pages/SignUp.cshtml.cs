@@ -37,6 +37,16 @@ public class SignUpModel : PageModel
             ErrorMessage = _localizer["SignUpPageErrorThePasswordsDoNotMatch"];
             return Page();
         }
+        if (nickname.Length > 24)
+        {
+            ErrorMessage = _localizer["SignUpPageErrorNicknameIsTooLong"];
+            return Page();
+        }
+        if (password.Length > 128)
+        {
+            ErrorMessage = _localizer["SignUpPageErrorPasswordIsTooLong"];
+            return Page();
+        }
 
         string hashedPassword = BCrypt.Net.BCrypt.HashPassword(password);
         User user = new()

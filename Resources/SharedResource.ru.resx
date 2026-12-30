@@ -108,6 +108,12 @@
   <data name="SignUpPageErrorThePasswordsDoNotMatch" xml:space="preserve">
     <value>Пароли не совпадают</value>
   </data>
+  <data name="SignUpPageErrorNicknameIsTooLong" xml:space="preserve">
+    <value>Никнейм слишком длинный</value>
+  </data>
+  <data name="SignUpPageErrorPasswordIsTooLong" xml:space="preserve">
+    <value>Пароль слишком длинный</value>
+  </data>
 
   <!-- User Page -->
   <data name="UserPageDescriptionBegin" xml:space="preserve">

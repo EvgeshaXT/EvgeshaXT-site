@@ -108,6 +108,12 @@
   <data name="SignUpPageErrorThePasswordsDoNotMatch" xml:space="preserve">
     <value>The passwords don't match</value>
   </data>
+  <data name="SignUpPageErrorNicknameIsTooLong" xml:space="preserve">
+    <value>The nickname is too long</value>
+  </data>
+  <data name="SignUpPageErrorPasswordIsTooLong" xml:space="preserve">
+    <value>The password is too long</value>
+  </data>
 
   <!-- User Page -->
   <data name="UserPageDescriptionBegin" xml:space="preserve">
