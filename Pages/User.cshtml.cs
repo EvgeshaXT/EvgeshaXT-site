@@ -20,7 +20,7 @@ public class UserModel : PageModel
     }
     public async void OnGet(string nickname)
     {
-        User? user = await context.Users.FirstOrDefaultAsync(u => u.Nickname == nickname);
+        User? user = await context.Users.FirstOrDefaultAsync(u => u.Nickname.ToLower() == nickname.ToLower());
         if (user == null)
         {
             IsNotFound = true;
@@ -30,6 +30,6 @@ public class UserModel : PageModel
             return;
         }
 
-        UserName = nickname;
+        UserName = user.Nickname;
     }
 }

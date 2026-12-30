@@ -28,7 +28,7 @@ public class SignInModel : PageModel
     {
         if (string.IsNullOrWhiteSpace(nickname) || string.IsNullOrWhiteSpace(password)) return Page();
 
-        User? user = await context.Users.FirstOrDefaultAsync(u => u.Nickname == nickname);
+        User? user = await context.Users.FirstOrDefaultAsync(u => u.Nickname.ToLower() == nickname.ToLower());
         if (user == null)
         {
             ErrorMessage = _localizer["SignInPageErrorUserNotFound"];

@@ -27,7 +27,7 @@ public class SignUpModel : PageModel
     public async Task<IActionResult> OnPost(string nickname, string password, string confirmPassword)
     {
         if (string.IsNullOrWhiteSpace(nickname) || string.IsNullOrWhiteSpace(password)) return Page();
-        if (await context.Users.AnyAsync(u => u.Nickname == nickname))
+        if (await context.Users.AnyAsync(u => u.Nickname.ToLower() == nickname.ToLower()))
         {
             ErrorMessage = _localizer["SignUpPageErrorAUserWithThatNicknameIsAlreadyTaken"];
             return Page();
