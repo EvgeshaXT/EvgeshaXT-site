@@ -12,7 +12,8 @@ public class UserModel : PageModel
     readonly IStringLocalizer<SharedResource> _localizer;
     public bool IsNotFound { get; private set; } = false;
     public string ErrorMessage { get; private set; } = "";
-    public string? UserName { get; private set; } = "";
+    public string? UserName { get; private set; }
+    public string? AvatarUrl { get; private set; }
     public UserModel(ApplicationContext db, IStringLocalizer<SharedResource> localizer)
     {
         context = db;
@@ -31,5 +32,38 @@ public class UserModel : PageModel
         }
 
         UserName = user.Nickname;
+        AvatarUrl = $"/users/avatars/{user.AvatarUrl}";
+    }
+
+    public async Task<IActionResult> OnPost(string nickname, IFormFile avatar)
+    {
+        if (avatar == null || avatar.Length == 0)
+        {
+            ErrorMessage = "Error code: 1";
+            return Redirect("/");
+        }
+        if (!avatar.ContentType.StartsWith("image/"))
+        {
+            ErrorMessage = "Error code: 2";
+            return Redirect("/");;
+        }
+
+        User? user = await context.Users.FirstOrDefaultAsync(u => u.Nickname.ToLower() == nickname.ToLower());
+        if (user == null)
+        {
+            ErrorMessage = "Error code: 3";
+            return Redirect("/");;
+        }
+        
+        string fileName = $"{user.Nickname}{Path.GetExtension(avatar.FileName)}";
+        string filePath = $"wwwroot/users/avatars/{fileName}";
+
+        using FileStream stream = new(filePath, FileMode.Create);
+        await avatar.CopyToAsync(stream);
+        
+        user.AvatarUrl = fileName;
+        await context.SaveChangesAsync();
+
+        return RedirectToPage(new { nickname });
     }
 }

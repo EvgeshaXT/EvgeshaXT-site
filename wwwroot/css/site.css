@@ -100,7 +100,10 @@ button.user-profile img {
     box-sizing: content-box;
 }
 button.user-profile img:active { box-shadow: 0 0 0 0.75px #3da3fb; }
-button.user-profile img:hover { cursor: pointer; }
+button.user-profile img:hover {
+    background-color: oklch(29.794% 0.00588 271.183);
+    cursor: pointer;
+}
 
 .account-menu { position: relative; }
 .dropdown {
@@ -253,7 +256,7 @@ div.user-profile h1 {
 .user-profile-img {
     width: 300px;
     height: 300px;
-    border-radius: 128px;
+    border-radius: 150px;
     margin: 0px;
 }
 .user-profile-img:hover { cursor: pointer; } 

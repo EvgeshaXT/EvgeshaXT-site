@@ -21,11 +21,16 @@
     }
     else
     {
+        <p class="error-message">@Model.ErrorMessage</p>
         <div class="content-item user-profile">
             <span class="tooltip">
                 <label class="avatar-label">
-                    <input class="avatar-input" type="file" accept="image/*" />
-                    <img src="~/user.png" class="tooltip-toggle user-profile-img" />
+                    <form method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="nickname" value="@Model.UserName" />
+                        <input class="avatar-input" type="file" accept="image/*" name="avatar" onchange="this.form.submit()" />
+                    </form>
+                    <img src="@(string.IsNullOrEmpty(Model.AvatarUrl) ? Url.Content("~/user.png") : Model.AvatarUrl)" class="tooltip-toggle user-profile-img" id="avatarPreview" />
                 </label>
                 <span class="tooltip-text">@Localizer["UserPageChangeYourAvatar"]</span>
             </span>
