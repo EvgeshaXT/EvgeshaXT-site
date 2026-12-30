@@ -22,7 +22,7 @@ namespace EvgeshaXT.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("AvatarUrl")
+                    b.Property<string>("AvatarFileName")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Nickname")

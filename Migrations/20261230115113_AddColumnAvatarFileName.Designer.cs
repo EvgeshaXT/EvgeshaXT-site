@@ -10,8 +10,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace EvgeshaXT.Migrations
 {
     [DbContext(typeof(ApplicationContext))]
-    [Migration("20261230073239_AddColumnAvatarUrl")]
-    partial class AddColumnAvatarUrl
+    [Migration("20261230115113_AddColumnAvatarFileName")]
+    partial class AddColumnAvatarFileName
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,7 +25,7 @@ namespace EvgeshaXT.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("AvatarUrl")
+                    b.Property<string>("AvatarFileName")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Nickname")

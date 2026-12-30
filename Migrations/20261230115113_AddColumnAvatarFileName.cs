@@ -5,13 +5,13 @@
 namespace EvgeshaXT.Migrations
 {
     /// <inheritdoc />
-    public partial class AddColumnAvatarUrl : Migration
+    public partial class AddColumnAvatarFileName : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AddColumn<string>(
-                name: "AvatarUrl",
+                name: "AvatarFileName",
                 table: "Users",
                 type: "TEXT",
                 nullable: true);
@@ -21,7 +21,7 @@ namespace EvgeshaXT.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(
-                name: "AvatarUrl",
+                name: "AvatarFileName",
                 table: "Users");
         }
     }

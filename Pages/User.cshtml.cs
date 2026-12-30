@@ -32,7 +32,7 @@ public class UserModel : PageModel
         }
 
         UserName = user.Nickname;
-        AvatarUrl = $"/users/avatars/{user.AvatarUrl}";
+        AvatarUrl = $"/users/avatars/{user.AvatarFileName}";
     }
 
     public async Task<IActionResult> OnPost(string nickname, IFormFile avatar)
@@ -61,7 +61,7 @@ public class UserModel : PageModel
         using FileStream stream = new(filePath, FileMode.Create);
         await avatar.CopyToAsync(stream);
         
-        user.AvatarUrl = fileName;
+        user.AvatarFileName = fileName;
         await context.SaveChangesAsync();
 
         return RedirectToPage(new { nickname });
