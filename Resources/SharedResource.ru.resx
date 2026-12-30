@@ -122,6 +122,9 @@
   <data name="UserPageErrorNotFound" xml:space="preserve">
     <value>Страница не найдена</value>
   </data>
+  <data name="UserPageChangeYourAvatar" xml:space="preserve">
+    <value>Изменить аватарку</value>
+  </data>
 
   <!-- Index Page -->
   <data name="IndexPageTitle" xml:space="preserve">

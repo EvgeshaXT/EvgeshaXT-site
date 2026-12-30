@@ -122,6 +122,9 @@
   <data name="UserPageErrorNotFound" xml:space="preserve">
     <value>Page not found</value>
   </data>
+  <data name="UserPageChangeYourAvatar" xml:space="preserve">
+    <value>Change your avatar</value>
+  </data>
 
   <!-- Index Page -->
   <data name="IndexPageTitle" xml:space="preserve">

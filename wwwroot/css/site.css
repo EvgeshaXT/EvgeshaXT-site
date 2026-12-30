@@ -243,9 +243,13 @@ video { max-width: 512px; }
 div.user-profile {
     display: flex;
 }
-div.user-profile img {
+img.user-profile-img {
+    width: 256px;
+    height: 256px;
+    border-radius: 128px;
     margin: 25px;
 }
+img.user-profile-img:hover { cursor: pointer; } 
 div.user-profile h1 {
     font-size: 64px;
     margin: 25px;
