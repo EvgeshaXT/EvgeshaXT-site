@@ -123,6 +123,24 @@ button.user-profile img:hover {
     transition: all 250ms;
 }
 .dropdown a { display: block; }
+.dropdown-logout {
+    display: block;
+    width: calc(100% - 20px);
+    height: 40px;
+    margin: 5px 10px;
+    padding: 5px 10px;
+
+    background-color: oklch(24.794% 0.00588 271.183);
+    border: 1px solid oklch(45% 0.01 271.183);
+    border-radius: 4px;
+    color: #fff;
+
+    font-family: inherit;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 250ms;
+}
+.dropdown-logout:hover { background-color: oklch(29.794% 0.00588 271.183); }
 
 ::selection { background-color: oklch(14.794% 0.00588 271.183); }
 

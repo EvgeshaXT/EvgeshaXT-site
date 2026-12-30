@@ -64,7 +64,10 @@
 
                         <div class="dropdown" id="accountDropdown">
                             <a href="/users/@userName">@Localizer["MenuMyProfile"]</a>
-                            <a href="/logout">@Localizer["MenuLogOut"]</a>
+                            <form method="post" action="@(isRu ? "/ru/logout" : "/logout")">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="dropdown-logout">@Localizer["MenuLogOut"]</button>
+                            </form>
                         </div>
                     </div>
                 }

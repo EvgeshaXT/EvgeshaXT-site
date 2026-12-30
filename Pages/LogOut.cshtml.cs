@@ -7,7 +7,7 @@ namespace EvgeshaXT.Pages;
 
 public class LogOutModel : PageModel
 {
-    public async Task<IActionResult> OnGet()
+    public async Task<IActionResult> OnPost()
     {
         await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
         return Redirect("/");
