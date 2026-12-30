@@ -113,9 +113,9 @@ button.user-profile img:hover {
     box-shadow: 0 8px 24px oklch(0% 0 0 / 0.5);
     display: none;
     padding: 5px;
-    position: absolute;
-    top: 100%;
-    right: 0;
+    position: fixed;
+    top: 55px;
+    right: 10px;
     width: 200px;
 }
 .account-menu.open .dropdown {
@@ -308,7 +308,10 @@ div.user-profile h1 {
 .tooltip:hover .tooltip-text { display: block; }
 
 @media (max-device-width: 540px) {
-    header { overflow-x: auto; }
+    header {
+        overflow-x: auto;
+        padding: 0 0 0 5px;
+    }
     header a { white-space: nowrap; }
 
     form fieldset {
