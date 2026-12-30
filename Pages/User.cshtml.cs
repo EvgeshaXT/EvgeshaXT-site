@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using EvgeshaXT.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -37,33 +38,34 @@ public class UserModel : PageModel
 
     public async Task<IActionResult> OnPost(string nickname, IFormFile avatar)
     {
-        if (avatar == null || avatar.Length == 0)
-        {
-            ErrorMessage = "Error code: 1";
-            return Redirect("/");
-        }
-        if (!avatar.ContentType.StartsWith("image/"))
-        {
-            ErrorMessage = "Error code: 2";
-            return Redirect("/");;
-        }
+        if (User.Identity?.IsAuthenticated == false) return RedirectToPage("/SignIn");
+
+        if (avatar == null || avatar.Length == 0) return RedirectToPage(new { nickname });
+        if (avatar.Length > 4 * 1024 * 1024) return RedirectToPage(new { nickname });
+        if (!avatar.ContentType.StartsWith("image/")) return RedirectToPage(new { nickname });
 
         User? user = await context.Users.FirstOrDefaultAsync(u => u.Nickname.ToLower() == nickname.ToLower());
-        if (user == null)
-        {
-            ErrorMessage = "Error code: 3";
-            return Redirect("/");;
-        }
+        if (user == null) return RedirectToPage(new { nickname });
+
+        int currentUserId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        if (currentUserId != user.Id) return RedirectToPage("/SignIn");
         
         string fileName = $"{user.Nickname}{Path.GetExtension(avatar.FileName)}";
         string filePath = $"wwwroot/users/avatars/{fileName}";
 
-        using FileStream stream = new(filePath, FileMode.Create);
-        await avatar.CopyToAsync(stream);
-        
-        user.AvatarFileName = fileName;
-        await context.SaveChangesAsync();
+        try
+        {
+            using FileStream stream = new(filePath, FileMode.Create);
+            await avatar.CopyToAsync(stream);
 
+            user.AvatarFileName = fileName;
+            await context.SaveChangesAsync();
+        }
+        catch
+        {
+            throw;
+        }
+        
         return RedirectToPage(new { nickname });
     }
 }
