@@ -1,9 +1,9 @@
-using System.Security.Claims;
 using EvgeshaXT.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
+using System.Security.Claims;
 
 namespace EvgeshaXT.Pages;
 
@@ -33,7 +33,7 @@ public class UserModel : PageModel
         }
 
         UserName = user.Nickname;
-        AvatarUrl = $"/users/avatars/{user.AvatarFileName}";
+        if (user.AvatarFileName != null) AvatarUrl = $"/users/avatars/{user.AvatarFileName}";
     }
 
     public async Task<IActionResult> OnPost(string nickname, IFormFile avatar)

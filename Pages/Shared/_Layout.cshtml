@@ -1,10 +1,26 @@
+@using EvgeshaXT.Models
 @using Microsoft.Extensions.Localization
+@inject ApplicationContext context
 @inject IStringLocalizer<SharedResource> Localizer
 
 @{
     bool isRu = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ru";
     bool isSignedIn = User.Identity?.IsAuthenticated == true;
     string? userName = User.Identity?.Name;
+
+    bool isHaveAvatar = false;
+    string? avatarUrl = null;
+    User? user = null;
+
+    if (isSignedIn)
+    {        
+        user = context.Users.FirstOrDefault(u => u.Nickname.ToLower() == User.Identity!.Name!.ToLower());
+        if (user != null && user.AvatarFileName != null)
+        {
+            isHaveAvatar = true;
+            avatarUrl = $"/users/avatars/{user.AvatarFileName}";
+        }
+    }
 }
 
 <!DOCTYPE html>
@@ -43,7 +59,7 @@
                 {
                     <div class="account-menu">
                         <button type="button" class="user-profile" id="profileBtn">
-                            <img src="~/user.png"/>
+                            <img src="@(isHaveAvatar ? avatarUrl : Url.Content("~/user.png"))" />
                         </button>
 
                         <div class="dropdown" id="accountDropdown">

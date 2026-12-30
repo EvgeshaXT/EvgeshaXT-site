@@ -12,7 +12,7 @@ public class IndexModel : PageModel
 
     public void OnGet()
     {
-        DateTime time = DateTime.Now;
+        DateTime time = DateTime.UtcNow;
 
         if (time.Hour >= 22 || time.Hour < 6) DayPartMessage = _localizer["IndexPageNight"];
         else if (time.Hour >= 6 && time.Hour < 12) DayPartMessage = _localizer["IndexPageMorning"];
