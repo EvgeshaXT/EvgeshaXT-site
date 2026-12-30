@@ -50,7 +50,7 @@ public class UserModel : PageModel
         int currentUserId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         if (currentUserId != user.Id) return RedirectToPage("/SignIn");
         
-        string fileName = $"{user.Nickname}{Path.GetExtension(avatar.FileName)}";
+        string fileName = $"{user.Id}{Path.GetExtension(avatar.FileName)}";
         string filePath = $"wwwroot/users/avatars/{fileName}";
 
         try
