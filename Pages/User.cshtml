@@ -22,7 +22,13 @@
     else
     {
         <div class="content-item user-profile">
-            <img src="~/user.png" class="user-profile-img" title="@Localizer["UserPageChangeYourAvatar"]" />
+            <span class="tooltip">
+                <label class="avatar-label">
+                    <input class="avatar-input" type="file" accept="image/*" />
+                    <img src="~/user.png" class="tooltip-toggle user-profile-img" />
+                </label>
+                <span class="tooltip-text">@Localizer["UserPageChangeYourAvatar"]</span>
+            </span>
             <h1>@Model.UserName</h1>
         </div>
     }

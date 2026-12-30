@@ -18,9 +18,9 @@ public class UserModel : PageModel
         context = db;
         _localizer = localizer;
     }
-    public async void OnGet(string nickname)
+    public void OnGet(string nickname)
     {
-        User? user = await context.Users.FirstOrDefaultAsync(u => u.Nickname.ToLower() == nickname.ToLower());
+        User? user = context.Users.FirstOrDefault(u => u.Nickname.ToLower() == nickname.ToLower());
         if (user == null)
         {
             IsNotFound = true;

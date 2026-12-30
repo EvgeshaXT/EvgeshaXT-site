@@ -182,6 +182,8 @@ h2 {
     margin: 12px 0 12px 10%;
     text-align: left;
 }
+h3 { font-size: 22px; }
+h4 { font-size: 20px; }
 
 hr {
     border: 1px solid oklch(44.794% 0.00588 271.183);
@@ -211,7 +213,7 @@ div.video-card {
     border: 1px solid oklch(44.794% 0.00588 271.183);
     text-align: left;
 }
-div.video-card h3 {
+div.video-card h4 {
     overflow-wrap: break-word;
     max-width: 512px;
     padding: 0 16px;
@@ -243,17 +245,46 @@ video { max-width: 512px; }
 div.user-profile {
     display: flex;
 }
-img.user-profile-img {
-    width: 256px;
-    height: 256px;
-    border-radius: 128px;
-    margin: 25px;
-}
-img.user-profile-img:hover { cursor: pointer; } 
 div.user-profile h1 {
     font-size: 64px;
-    margin: 25px;
+    margin: 32px;
 }
+
+.user-profile-img {
+    width: 300px;
+    height: 300px;
+    border-radius: 128px;
+    margin: 0px;
+}
+.user-profile-img:hover { cursor: pointer; } 
+
+.tooltip {
+    display: inline-block;
+    position: relative;
+}
+
+.avatar-label {
+    display: inline-block;
+    cursor: pointer;
+}
+
+.avatar-input { display: none; }
+
+.tooltip-text {
+    background-color: oklch(34.794% 0.00588 271.183);
+    border-radius: 10px;
+    display: none;
+    font-size: 16px;
+    padding: 5px;
+    width: 172px;
+    
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.tooltip:hover .tooltip-text { display: block; }
 
 @media (max-device-width: 540px) {
     header { overflow-x: auto; }
@@ -269,8 +300,15 @@ div.user-profile h1 {
     h1 { font-size: 32px; }
     h2 { font-size: 24px; }
     h3 { font-size: 20px; }
+    h4 { font-size: 18px; }
     p { font-size: 18px; }
     hr { margin: 32px 50px; }
     video { width: 100%; }
     div.directory-card img { width: 100%; }
+
+    div.user-profile h1 { font-size: 32px; }
+    .user-profile-img {
+        width: 128px;
+        height: 128px;
+    }
 }
