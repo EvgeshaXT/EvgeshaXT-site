@@ -13,10 +13,11 @@
 }
 
 <div class="content">
-    <form method="post" action="/diary/new-entry">
+    <form method="post">
+        @Html.AntiForgeryToken()
         <div class="form-group">
-            <input type="datetime-local" class="form-control" name="entryDateTime" required />
-            <textarea name="entryText" class="form-control" name="entryText" required></textarea>
+            <input type="datetime-local" name="entryDateTime" required />
+            <textarea name="entryText" name="entryText" required></textarea>
             <button type="submit">@Localizer["DiaryPageCreateEntry"]</button>
         </div>
     </form>

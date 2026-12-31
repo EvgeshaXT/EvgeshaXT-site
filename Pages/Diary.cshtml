@@ -15,9 +15,18 @@
 <div class="content">
     <section>
         <h1>@Localizer["DiaryPageH1"]</h1>
-        <p>@Localizer["DiaryPageDescriptionText"]</p>
 
-        @if (Model.IsEvgeshaxtUser)
+        <div class="entries">
+            @foreach (var entry in Model.Entries)
+            {
+                <div class="entry">
+                    <h2>@entry.DateTime.ToString("dd.MM.yyyy HH:mm")</h2>
+                    <p>@entry.Text</p>
+                </div>
+            }
+        </div>
+
+        @if (Model.IsEvgeshaXT)
         {
             <a class="right-bottom" href="/diary/new-entry">@Localizer["DiaryPageCreateEntry"]</a>
         }
