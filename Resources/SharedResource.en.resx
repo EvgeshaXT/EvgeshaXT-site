@@ -269,4 +269,21 @@
   <data name="VideosTankiOnlinePageH1" xml:space="preserve">
     <value>Tanki Online videos and instant replays</value>
   </data>
+
+  <!-- Diary Page -->
+  <data name="DiaryPageTitle" xml:space="preserve">
+    <value>Diary - EvgeshaXT's Den</value>
+  </data>
+  <data name="DiaryPageDescription" xml:space="preserve">
+    <value>EvgeshaXT's personal diary entries</value>
+  </data>
+  <data name="DiaryPageKeywords" xml:space="preserve">
+    <value>EvgeshaXT, Diary, Personal Entries</value>
+  </data>
+  <data name="DiaryPageH1" xml:space="preserve">
+    <value>Diary</value>
+  </data>
+  <data name="DiaryPageDescriptionText" xml:space="preserve">
+    <value>No diary entries yet</value>
+  </data>
 </root>

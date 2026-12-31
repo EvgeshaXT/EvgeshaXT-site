@@ -1,0 +1,20 @@
+@page
+
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> Localizer
+
+@model EvgeshaXT.Pages.DiaryModel
+@{
+    ViewData["Title"] = @Localizer["DiaryPageTitle"];
+}
+@section MetaTags {
+    <meta name="description" content="@Localizer["DiaryPageDescription"]" />
+    <meta name="keywords" content="@Localizer["DiaryPageKeywords"]" />
+}
+
+<div class="content">
+    <section>
+        <h1>@Localizer["DiaryPageH1"]</h1>
+        <p>@Localizer["DiaryPageDescriptionText"]</p>
+    </section>
+</div>

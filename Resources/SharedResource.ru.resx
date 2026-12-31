@@ -269,4 +269,21 @@
   <data name="VideosTankiOnlinePageH1" xml:space="preserve">
     <value>Видео и мгновенные повторы по Танкам Онлайн</value>
   </data>
+
+  <!-- Diary Page -->
+  <data name="DiaryPageTitle" xml:space="preserve">
+    <value>Дневник - Логово EvgeshaXT</value>
+  </data>
+  <data name="DiaryPageDescription" xml:space="preserve">
+    <value>Личные записи в дневнике EvgeshaXT</value>
+  </data>
+  <data name="DiaryPageKeywords" xml:space="preserve">
+    <value>EvgeshaXT, Дневник, Личные записи</value>
+  </data>
+  <data name="DiaryPageH1" xml:space="preserve">
+    <value>Дневник</value>
+  </data>
+  <data name="DiaryPageDescriptionText" xml:space="preserve">
+    <value>Пока нет записей в дневнике</value>
+  </data>
 </root>
