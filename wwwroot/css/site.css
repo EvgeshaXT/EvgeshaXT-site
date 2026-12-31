@@ -353,17 +353,30 @@ div.user-profile h1 {
 .tooltip:hover .tooltip-text { display: block; }
 
 .right-bottom {
+    background-color: var(--main-color-darker);
+    border: var(--border);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px oklch(0% 0 0 / 0.5);
     font-size: 24px;
+    padding: 5px 10px;
     position: fixed;
     bottom: 32px;
     right: 32px;
+}
+.right-bottom:hover {
+    background-color: var(--main-color-lighter);
+}
+
+.diary-page,
+.diary-page section {
+    width: auto;
 }
 
 .entries {
     border: var(--border);
     border-radius: 32px;
-    margin: 32px 0;
-    width: 100%;
+    margin: 32px;
+    width: calc(100% - 64pxx);
 }
 .entry {
     padding: 16px;
