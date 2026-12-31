@@ -20,7 +20,10 @@
             @foreach (var entry in Model.Entries)
             {
                 <div class="entry">
-                    <h2>@entry.DateTime.ToString("dd.MM.yyyy HH:mm")</h2>
+                    <p class="datetime">
+                        <span>@entry.DateTime.ToString("yyyy'/'MM'/'dd")</span>
+                        <span>@entry.DateTime.ToString("HH:mm")</span>
+                    </p>
                     <p>@entry.Text</p>
                 </div>
             }
