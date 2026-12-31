@@ -36,6 +36,23 @@
     <value>Log out</value>
   </data>
 
+  <!-- Access Denied Page -->
+  <data name="AccessDeniedPageTitle" xml:space="preserve">
+    <value>Access Denied - EvgeshaXT's Den</value>
+  </data>
+  <data name="AccessDeniedPageDescription" xml:space="preserve">
+    <value>Access to this page is limited</value>
+  </data>
+  <data name="AccessDeniedPageKeywords" xml:space="preserve">
+    <value>EvgeshaXT, Access Denied</value>
+  </data>
+  <data name="AccessDeniedPageH1" xml:space="preserve">
+    <value>Access Denied</value>
+  </data>
+  <data name="AccessDeniedPageMessage" xml:space="preserve">
+    <value>Access to this page is denied</value>
+  </data>
+
   <!-- SignIn Page -->
   <data name="SignInPageTitle" xml:space="preserve">
     <value>Sign in - EvgeshaXT's Den</value>

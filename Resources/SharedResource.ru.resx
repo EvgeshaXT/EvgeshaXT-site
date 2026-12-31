@@ -36,6 +36,23 @@
     <value>Выйти</value>
   </data>
 
+  <!-- Access Denied Page -->
+  <data name="AccessDeniedPageTitle" xml:space="preserve">
+    <value>Доступ запрещён - Логово EvgeshaXT</value>
+  </data>
+  <data name="AccessDeniedPageDescription" xml:space="preserve">
+    <value>Доступ к этой странице ограничен</value>
+  </data>
+  <data name="AccessDeniedPageKeywords" xml:space="preserve">
+    <value>EvgeshaXT, Доступ запрещён</value>
+  </data>
+  <data name="AccessDeniedPageH1" xml:space="preserve">
+    <value>Доступ запрещён</value>
+  </data>
+  <data name="AccessDeniedPageMessage" xml:space="preserve">
+    <value>Доступ к этой страницы ограничен</value>
+  </data>
+
   <!-- SignIn Page -->
   <data name="SignInPageTitle" xml:space="preserve">
     <value>Вход - Логово EvgeshaXT</value>

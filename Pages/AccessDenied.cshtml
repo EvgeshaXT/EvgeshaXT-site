@@ -1,0 +1,19 @@
+@page "/access-denied"
+
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> Localizer
+
+@{
+    ViewData["Title"] = @Localizer["AccessDeniedPageTitle"];
+}
+@section MetaTags {
+    <meta name="description" content="@Localizer["AccessDeniedPageDescription"]" />
+    <meta name="keywords" content="@Localizer["AccessDeniedPageKeywords"]" />
+}
+
+<div class=content>
+    <section>
+        <h1>@Localizer["AccessDeniedPageH1"]</h1>
+        <p class="error-message">@Localizer["AccessDeniedPageMessage"]</p>
+    </section>
+</div>

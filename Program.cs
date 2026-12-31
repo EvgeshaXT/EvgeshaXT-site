@@ -12,7 +12,7 @@ builder.Services.AddRazorPages(options => { options.Conventions.Add(new CultureR
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
 {
-    options.AccessDeniedPath = "/"; // TO DO: /access-denied page
+    options.AccessDeniedPath = "/access-denied";
     options.LoginPath = "/signin";
     options.LogoutPath = "/signout";
 });

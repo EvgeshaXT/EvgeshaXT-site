@@ -56,6 +56,11 @@ public class UserModel : PageModel
 
         try
         {
+            Directory.GetFiles("wwwroot/users/avatars")
+                .Where(file => Path.GetFileNameWithoutExtension(file) == user.Id.ToString())
+                .ToList()
+                .ForEach(System.IO.File.Delete);
+                
             using FileStream stream = new(filePath, FileMode.Create);
             await avatar.CopyToAsync(stream);
 
