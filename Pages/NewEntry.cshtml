@@ -1,0 +1,23 @@
+@page "/diary/new-entry"
+
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> Localizer
+
+@model EvgeshaXT.Pages.NewEntryModel
+@{
+    ViewData["Title"] = @Localizer["DiaryPageTitle"];
+}
+@section MetaTags {
+    <meta name="description" content="@Localizer["DiaryPageDescription"]" />
+    <meta name="keywords" content="@Localizer["DiaryPageKeywords"]" />
+}
+
+<div class="content">
+    <form method="post" action="/diary/new-entry">
+        <div class="form-group">
+            <input type="datetime-local" class="form-control" name="entryDateTime" required />
+            <textarea name="entryText" class="form-control" name="entryText" required></textarea>
+            <button type="submit">@Localizer["DiaryPageCreateEntry"]</button>
+        </div>
+    </form>
+</div>

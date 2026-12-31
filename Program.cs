@@ -3,13 +3,27 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc.ApplicationModels;
 using System.Globalization;
+using System.Security.Claims;
 
 WebApplicationBuilder? builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<ApplicationContext>();
 builder.Services.AddRazorPages(options => { options.Conventions.Add(new CultureRouteConvention()); }).AddViewLocalization();
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie();
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
+{
+    options.AccessDeniedPath = "/"; // TO DO: /access-denied page
+    options.LoginPath = "/signin";
+    options.LogoutPath = "/signout";
+});
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("EvgeshaXTOnly", policy =>
+    {
+        policy.RequireAuthenticatedUser();
+        policy.RequireClaim(ClaimTypes.Name, "EvgeshaXT");
+    });
+});
 
 WebApplication? app = builder.Build();
 

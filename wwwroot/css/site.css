@@ -49,6 +49,20 @@ a {
     text-decoration: none;
 }
 
+button {
+    background-color: var(--main-color);
+    border: var(--border);
+    border-radius: 4px;
+    color: var(--white-color);
+    font-size: 20px;
+    margin: 5px 10px;
+    padding: 5px 10px;
+}
+button:hover {
+    background-color: var(--main-color-lighter2);
+    cursor: pointer;
+}
+
 header {
     align-items: center;
     background-color: var(--main-color);
@@ -294,10 +308,8 @@ div.user-profile h1 {
     position: relative;
 }
 
-.avatar-label {
-    display: inline-block;
-    cursor: pointer;
-}
+.avatar-label { display: inline-block; }
+.avatar-label.is-editable { cursor: pointer; }
 
 .avatar-input { display: none; }
 
@@ -316,6 +328,31 @@ div.user-profile h1 {
 }
 
 .tooltip:hover .tooltip-text { display: block; }
+
+.right-bottom {
+    font-size: 24px;
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.form-group textarea {
+    font-size: 20px;
+    padding: 10px;
+    width: 100%;
+    max-width: 600px;
+    height: 200px;
+}
+.form-group input,
+.form-group textarea,
+.form-group button {
+    margin: 10px;
+}
 
 @media (max-device-width: 540px) {
     header {

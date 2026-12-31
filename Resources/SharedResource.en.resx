@@ -286,4 +286,7 @@
   <data name="DiaryPageDescriptionText" xml:space="preserve">
     <value>No diary entries yet</value>
   </data>
+  <data name="DiaryPageCreateEntry" xml:space="preserve">
+    <value>Create entry</value>
+  </data>
 </root>

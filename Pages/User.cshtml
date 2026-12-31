@@ -24,15 +24,21 @@
         <p class="error-message">@Model.ErrorMessage</p>
         <div class="content-item user-profile">
             <span class="tooltip">
-                <label class="avatar-label">
-                    <form method="post" enctype="multipart/form-data">
-                        @Html.AntiForgeryToken()
-                        <input type="hidden" name="nickname" value="@Model.UserName" />
-                        <input class="avatar-input" type="file" accept="image/*" name="avatar" onchange="this.form.submit()" />
-                    </form>
+                <label class="avatar-label @(Model.IsCurrentUser ? "is-editable" : "")">
+                    @if (Model.IsCurrentUser)
+                    {
+                        <form method="post" enctype="multipart/form-data">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="nickname" value="@Model.UserName" />
+                            <input class="avatar-input" type="file" accept="image/*" name="avatar" onchange="this.form.submit()" />
+                        </form>
+                    }
                     <img src="@(string.IsNullOrEmpty(Model.AvatarUrl) ? Url.Content("~/users/avatars/default.png") : Model.AvatarUrl)" class="tooltip-toggle user-profile-img" id="avatarPreview" />
                 </label>
-                <span class="tooltip-text">@Localizer["UserPageChangeYourAvatar"]</span>
+                @if (Model.IsCurrentUser)
+                {
+                    <span class="tooltip-text">@Localizer["UserPageChangeYourAvatar"]</span>
+                }
             </span>
             <h1>@Model.UserName</h1>
         </div>

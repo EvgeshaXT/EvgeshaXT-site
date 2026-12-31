@@ -16,5 +16,10 @@
     <section>
         <h1>@Localizer["DiaryPageH1"]</h1>
         <p>@Localizer["DiaryPageDescriptionText"]</p>
+
+        @if (Model.IsEvgeshaxtUser)
+        {
+            <a class="right-bottom" href="/diary/new-entry">@Localizer["DiaryPageCreateEntry"]</a>
+        }
     </section>
 </div>

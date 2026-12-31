@@ -15,6 +15,7 @@ public class UserModel : PageModel
     public string ErrorMessage { get; private set; } = "";
     public string? UserName { get; private set; }
     public string? AvatarUrl { get; private set; }
+    public bool IsCurrentUser => User.Identity?.IsAuthenticated == true && UserName == User.FindFirstValue(ClaimTypes.Name);
     public UserModel(ApplicationContext db, IStringLocalizer<SharedResource> localizer)
     {
         context = db;
