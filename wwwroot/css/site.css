@@ -399,6 +399,7 @@ div.user-profile h1 {
 }
 .entry p {
     text-align: left;
+    white-space: pre-line;
 }
 p.datetime {
     font-family: 'Courier New', Courier, monospace;
