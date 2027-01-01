@@ -119,6 +119,9 @@
   <data name="SignUpPageSignUpButton" xml:space="preserve">
     <value>Создать аккаунт</value>
   </data>
+  <data name="SignUpPageErrorNicknameCanOnlyContainLettersNumbersAndUnderscores" xml:space="preserve">
+    <value>Никнейм может содержать только символы a-z, 0-9 и _</value>
+  </data>
   <data name="SignUpPageErrorAUserWithThatNicknameIsAlreadyTaken" xml:space="preserve">
     <value>Пользователь с таким ником уже существует</value>
   </data>

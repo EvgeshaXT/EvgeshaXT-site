@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using System.Security.Claims;
+using System.Text.RegularExpressions;
 
 namespace EvgeshaXT.Pages;
 
@@ -27,6 +28,11 @@ public class SignUpModel : PageModel
     public async Task<IActionResult> OnPost(string nickname, string password, string confirmPassword)
     {
         if (string.IsNullOrWhiteSpace(nickname) || string.IsNullOrWhiteSpace(password)) return Page();
+        if (!Regex.IsMatch(nickname, @"\A[A-Za-z0-9_]+\z"))
+        {
+            ErrorMessage = _localizer["SignUpPageErrorNicknameCanOnlyContainLettersNumbersAndUnderscores"];
+            return Page();
+        }
         if (await context.Users.AnyAsync(u => u.Nickname.ToLower() == nickname.ToLower()))
         {
             ErrorMessage = _localizer["SignUpPageErrorAUserWithThatNicknameIsAlreadyTaken"];

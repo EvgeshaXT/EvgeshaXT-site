@@ -119,6 +119,9 @@
   <data name="SignUpPageSignUpButton" xml:space="preserve">
     <value>Sign up</value>
   </data>
+  <data name="SignUpPageErrorNicknameCanOnlyContainLettersNumbersAndUnderscores" xml:space="preserve">
+    <value>Nickname can only contain a-z, 0-9 and underscores</value>
+  </data>
   <data name="SignUpPageErrorAUserWithThatNicknameIsAlreadyTaken" xml:space="preserve">
     <value>A user with that nickname is already taken</value>
   </data>
