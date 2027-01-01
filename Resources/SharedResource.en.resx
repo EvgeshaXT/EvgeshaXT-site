@@ -309,4 +309,21 @@
   <data name="DiaryPageCreateEntry" xml:space="preserve">
     <value>Create entry</value>
   </data>
+  <data name="DiaryPageWarningTitle" xml:space="preserve">
+    <value>⚠ Attention! ⚠</value>
+  </data>
+  <data name="DiaryPageWarningSubtitle" xml:space="preserve">
+    <value class="error-message">Age restriction: 18+</value>
+  </data>
+  <data name="DiaryPageWarning" xml:space="preserve">
+    <value>This page contains the author's personal diary. All entries represent the author's subjective thoughts, emotions, and fragments of the author's personal history at the time of writing. They are not facts, statements about real people, instructions for action, calls to action, or recommendations.
+
+    The information on this page may be incomplete, inaccurate, outdated, or erroneous. The author does not guarantee the accuracy of the entries and accepts no responsibility for the content of the diary, for possible inaccuracies, or for how the reader interprets them.
+
+    The text may contain harsh statements, emotional outbursts, mentions of threats, obsessive behavior, stalking, severe distress, and signs of mental ill-health. These are the author's personal entries, not a description of what is normal and not an example to follow.
+
+    Do not repeat, copy, or reproduce the thoughts, reactions, or actions described. If you are struggling, if you recognize your own states in the text, or if you have thoughts of harming yourself or others, seek help from a professional or from people you trust. This page is not a substitute for professional help.
+
+    By continuing to read, you confirm that you are 18 years of age or older, that you understand this warning, and that you are reading the page knowingly.</value>
+  </data>
 </root>

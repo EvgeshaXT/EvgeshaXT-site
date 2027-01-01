@@ -227,7 +227,7 @@ textarea::selection {
     background-color: oklch(77.15% 0.0367 226.832)
 }
 
-p.error-message {
+.error-message {
     color: red;
     font-size: 22px;
 }
@@ -372,7 +372,23 @@ div.user-profile h1 {
     width: auto;
 }
 
-.entries {
+.diary-warning {
+    padding: 0 16px;
+    text-align: left;
+    white-space: pre-line;
+}
+.diary-warning h2 {
+    color: var(--accent-color);
+    text-align: center;
+}
+.diary-warning h3 {
+    font-size: 28px;
+    text-align: center;
+}
+.diary-warning p { text-align: justify; }
+
+.entries, .diary-warning {
+    background-color: var(--main-color-darker);
     border: var(--border);
     border-radius: 32px;
     margin: 32px;
@@ -427,9 +443,11 @@ p.datetime {
 
     h1 { font-size: 32px; }
     h2 { font-size: 24px; }
-    h3 { font-size: 20px; }
+    .diary-warning h2 { font-size: 22px; }
+    h3, .diary-warning h3 { font-size: 20px; }
     h4 { font-size: 18px; }
     p { font-size: 18px; }
+    .diary-warning p { text-align: left; }
     hr { margin: 32px 50px; }
     video { width: 100%; }
     div.directory-card img { width: 100%; }

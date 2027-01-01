@@ -15,6 +15,11 @@
 <div class="content diary-page">
     <section>
         <h1>@Localizer["DiaryPageH1"]</h1>
+        <div class="diary-warning">
+            <h2>@Localizer["DiaryPageWarningTitle"]</h2>
+            <h3 class="error-message">@Localizer["DiaryPageWarningSubtitle"]</h3>
+            <p>@Localizer["DiaryPageWarning"]</p>
+        </div>
 
         <div class="entries">
             @foreach (var entry in Model.Entries)
